@@ -1,294 +1,1759 @@
-
-<html lang="kk">
+<!DOCTYPE html>
+<html lang="kk" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ARAI — Қаржылық және заңгерлік көмек</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0c0e13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#faf5ec;--paper:#fffdf8;--ink:#1d1b18;--mute:#625a4d;--gold:#c18f35;--light:#f2d58f;--line:#e6d2a8}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font:400 16px/1.65 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
-h1,h2,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.1}
-h1{font-size:clamp(2.6rem,7vw,5rem)}h2{font-size:clamp(2rem,5vw,3rem);text-align:center;margin-bottom:26px}h3{font-size:1.55rem}
-a{color:inherit}
-.wrap{max-width:1120px;margin:auto;padding:0 18px}
-section{padding:64px 0}
-header{position:sticky;top:0;z-index:5;background:#faf5ecee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:66px}
-.logo{font-size:2rem;font-weight:700;letter-spacing:.14em;text-decoration:none;background:linear-gradient(100deg,#8a611c,#d9ab4e,#8a611c) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-nav{display:flex;gap:20px}nav a{text-decoration:none;font-size:.92rem;font-weight:500}nav a:hover{color:var(--gold)}
-#menu{display:none;background:none;border:0;font-size:1.7rem;color:var(--ink)}
-.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:40px;padding:11px 22px;font:700 .92rem Manrope,sans-serif;text-decoration:none;cursor:pointer;background:linear-gradient(110deg,#d6a548 30%,#ffe8ab 48%,#d6a548 66%) 100%/250%;color:var(--ink);transition:background-position .7s,transform .25s,box-shadow .25s}
-.btn:hover{background-position:0;transform:translateY(-3px);box-shadow:0 12px 24px #b5842c55}
-.btn.ghost{background:var(--paper)}
-:focus-visible{outline:3px solid #7a5310;outline-offset:2px}
-.hero{position:relative;padding:56px 0 70px;background:radial-gradient(circle at 82% 35%,#f6e2b3,transparent 45%)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;position:relative}
-.hero p{margin:20px 0 28px;color:var(--mute);max-width:54ch}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.ribbon{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--gold);pointer-events:none;opacity:.55}
-.ribbon path{stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 3s ease forwards}
-.scales{width:100%;max-width:380px;margin:auto;display:block;filter:drop-shadow(0 18px 18px #9d711f44)}
-.beam{transform-origin:160px 62px;animation:tilt 6s ease-in-out infinite}
-.p1{transform-origin:60px 62px;animation:untilt 6s ease-in-out infinite}.p2{transform-origin:260px 62px;animation:untilt 6s ease-in-out infinite}
-@keyframes tilt{50%{transform:rotate(7deg)}0%,100%{transform:rotate(-7deg)}}
-@keyframes untilt{50%{transform:rotate(-7deg)}0%,100%{transform:rotate(7deg)}}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes shine{to{background-position:200%}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.problems{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:auto}
-.problems button{display:flex;justify-content:space-between;gap:12px;text-align:left;font:500 1rem Manrope,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 22px;cursor:pointer;transition:.3s}
-.problems button:hover{background:var(--ink);color:var(--light);transform:translateX(8px)}
-.about{background:var(--ink);color:#f8efdd;text-align:center}.about p{max-width:64ch;margin:0 auto 12px}.about b{color:var(--light)}
-.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:14px}
-input,select{width:100%;padding:14px 18px;border:1px solid var(--line);border-radius:40px;background:var(--paper);font:500 1rem Manrope,sans-serif;color:var(--ink)}
-#count{text-align:center;color:var(--mute)}
-.group h2{margin:44px 0 24px;font-size:clamp(1.7rem,4vw,2.4rem)}
-.card{display:flex;flex-direction:column;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:24px 6px 24px 6px;padding:22px;box-shadow:0 8px 24px #a57a2a14;transition:transform .35s,box-shadow .35s,border-color .35s,opacity .5s;animation:rise .6s both}
-.card:hover{transform:translateY(-7px);border-color:var(--gold);box-shadow:0 20px 34px #a57a2a33}
-@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
-.ico{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#fff3cf,#e5bd65);display:grid;place-items:center;font:700 1.1rem Manrope}
-.ico svg{width:28px;fill:none;stroke:#704c0e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:12px}
-.price{font:700 1.7rem 'Cormorant Garamond',Georgia,serif;color:#805812}
-small{color:var(--mute);font-size:.85rem}
-.card .btn{width:100%}
-details{max-width:780px;margin:0 auto 12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
-summary{font-weight:700;cursor:pointer}details p{margin-top:10px;color:var(--mute)}
-dialog{margin:auto;width:min(580px,94vw);max-height:90vh;border:1px solid var(--gold);border-radius:26px;background:var(--paper);color:var(--ink);padding:28px}
-dialog[open]{animation:rise .4s}dialog::backdrop{background:#1d1b18aa;backdrop-filter:blur(4px)}
-dialog ul{margin:8px 0 14px 20px}dialog p{margin:12px 0}
-.x{float:right;border:0;background:none;color:var(--ink);font-size:2rem;line-height:1;cursor:pointer}
-footer{background:var(--ink);color:#f8efdd;padding:52px 0 96px;text-align:center}footer .acts{justify-content:center;margin:20px 0}
-.fab{position:fixed;right:18px;bottom:18px;z-index:6;width:60px;height:60px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 8px 22px #0005;animation:pulse 2.2s infinite}
-.fab svg{width:30px;fill:#fff}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #1f9d5588}70%,100%{box-shadow:0 0 0 18px #1f9d5500}}
-@media(max-width:1140px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#0f131a;flex-direction:column;padding:18px}nav.open{display:flex}}
-@media(max-width:800px){
-.hero .wrap,.tools{grid-template-columns:1fr}.scales{max-width:270px}section{padding:48px 0}.acts .btn{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ribbon path{stroke-dashoffset:0}}
+:root{
+  color-scheme:dark;
+  --bg:#0c0e13;
+  --bg-2:#12151d;
+  --surface:rgba(22,26,35,.78);
+  --surface-solid:#151922;
+  --surface-hover:rgba(30,36,48,.94);
+  --ink:#f5efe4;
+  --mute:#a6a094;
+  --gold:#d9ac62;
+  --gold-soft:#f3d9a0;
+  --gold-deep:#a97a2c;
+  --gold-dim:rgba(217,172,98,.12);
+  --line:rgba(217,172,98,.18);
+  --line-strong:rgba(217,172,98,.48);
+  --wa:#22c55e;
+  --wa-deep:#15803d;
+  --ok:#34d399;
+  --warn:#f59e0b;
+  --cool:#60a5fa;
+  --shadow:0 24px 60px rgba(0,0,0,.48);
+  --glass-blur:blur(16px);
+  --r:18px;
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f6f1e7;
+  --bg-2:#ede5d5;
+  --surface:rgba(255,253,248,.88);
+  --surface-solid:#fffdf8;
+  --surface-hover:#ffffff;
+  --ink:#17181c;
+  --mute:#5c564a;
+  --gold:#b1802c;
+  --gold-soft:#8c6118;
+  --gold-deep:#7a5310;
+  --gold-dim:rgba(177,128,44,.11);
+  --line:rgba(177,128,44,.22);
+  --line-strong:rgba(177,128,44,.52);
+  --shadow:0 18px 42px rgba(45,32,12,.12);
+}
 
-:root{--bg:#f6f1e7;--paper:#fff;--ink:#14171d;--mute:#5b5e66;--gold:#c9a256;--line:#ded0ac}
-h1,h2,h3,.price{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
-h1{font-size:clamp(2.3rem,5.6vw,4.2rem)}h2{font-size:clamp(1.7rem,3.6vw,2.5rem)}h3{font-size:1.2rem}
-header{background:#0f131af5;color:#f4ead3;border-color:#c9a25655}header .wrap{gap:12px}
-.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1.1;margin-right:auto}
-.brand small{color:#cfc7b6;font-size:.62rem}
-.logo{background-image:linear-gradient(100deg,#c9a256,#fff0c2,#c9a256)}
-nav{gap:14px}nav a{font-size:.83rem;white-space:nowrap}
-#menu{color:#f4ead3}.cta{padding:8px 15px;font-size:.82rem}
-.btn,input,select,.problems button,details,dialog{border-radius:6px}
-.hero{color:#fff;padding:76px 0 120px;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/64px 100%,radial-gradient(circle at 80% 30%,#303849,#0f131a 65%)}
-.hero p{color:#cfc7b6}.ribbon{display:none}
-.hero .btn.ghost,footer .btn.ghost{background:transparent;color:#f4ead3}
-.hero .btn.ghost:hover,footer .btn.ghost:hover{background:#c9a25626}
-.scales{border:1px solid #c9a25677;border-radius:220px 220px 8px 8px;padding:48px 26px 28px;background:linear-gradient(#ffffff12,#ffffff03);stroke:#d9b366}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);position:relative;z-index:2;margin-top:-54px;background:#fff;border-top:4px solid var(--gold);border-radius:6px;box-shadow:0 24px 50px #0f131a33}
-.stats div{padding:20px 22px;border-right:1px solid var(--line);color:var(--mute);font-size:.9rem}
-.stats b{display:block;font-size:2.5rem;line-height:1.2;color:var(--ink)}
-.problems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));max-width:none}
-.problems button{border-left:4px solid var(--gold)}.problems button:hover{transform:translateY(-4px);box-shadow:0 14px 28px #0f131a33}
-.about,footer{background:#0f131a}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;background:#fff;border-top:3px solid var(--gold);padding:22px;border-radius:6px}
-.steps li::before{content:counter(s);font-size:2.6rem;font-weight:800;color:var(--gold)}
-.steps p{color:var(--mute);font-size:.92rem;margin-top:8px}
-.group h2{text-align:left;border-left:5px solid var(--gold);padding-left:16px}
-.card{border-radius:6px;border-top:3px solid var(--gold)}
-.ico{border-radius:8px;background:#14171d}.ico svg{stroke:#f2d58f}
-#mfo .grid{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 16px 36px #0f131a14}
-.row{display:grid;grid-template-columns:40px 1.5fr 1fr 1fr 310px;gap:10px;align-items:center;padding:11px 18px;border-bottom:1px solid #eee4cc;animation:rise .5s both;transition:background .25s,box-shadow .25s}
-.row:hover{background:#fbf4e1;box-shadow:inset 5px 0 var(--gold)}
-.row.th{background:#14171d;color:#f2d58f;font-weight:700;box-shadow:none;padding-block:15px;animation:none}
-.row .price{font-size:1.05rem;color:#805812}
-.row .acts{gap:8px;flex-wrap:nowrap}.row .btn{padding:8px 12px;font-size:.78rem}
-@media(max-width:800px){
-.stats,.steps{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid var(--line)}
-.row.th{display:none}.row{grid-template-columns:28px 1fr auto;padding:14px 12px}
-.row .term{grid-column:2;grid-row:2}.row .price{grid-column:3;grid-row:1/3}
-.row .acts{grid-column:1/-1}.row .acts .btn{flex:1 1 auto;text-align:center}.cta{padding:7px 11px}}
-@media(max-width:480px){.steps{grid-template-columns:1fr}.brand small{display:none}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font:400 15.5px/1.65 'Manrope',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  transition:background .35s ease,color .35s ease;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
+  background:
+    radial-gradient(620px circle at 82% 8%,rgba(217,172,98,.13),transparent 58%),
+    radial-gradient(520px circle at 8% 42%,rgba(217,172,98,.06),transparent 60%),
+    radial-gradient(700px circle at 70% 90%,rgba(59,130,246,.05),transparent 62%);
+}
+[data-theme="light"] body::before{
+  background:
+    radial-gradient(640px circle at 82% 8%,rgba(217,172,98,.18),transparent 58%),
+    radial-gradient(520px circle at 10% 45%,rgba(177,128,44,.08),transparent 60%);
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+section{padding:84px 0;position:relative}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Scroll Progress */
+#progress{
+  position:fixed;top:0;left:0;height:2.5px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold-soft),var(--gold));
+  box-shadow:0 0 12px rgba(217,172,98,.6);
+}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:30;
+  background:rgba(12,14,19,.8);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border-bottom:1px solid var(--line);
+  transition:background .3s,border-color .3s;
+}
+[data-theme="light"] header{background:rgba(246,241,231,.86)}
+.nav-row{display:flex;align-items:center;gap:14px;min-height:70px}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+.brand-mark{
+  width:38px;height:38px;border-radius:10px;
+  border:1px solid var(--line-strong);
+  background:linear-gradient(145deg,rgba(217,172,98,.2),rgba(217,172,98,.03));
+  display:grid;place-items:center;
+}
+.brand-mark svg{width:22px;height:22px;fill:none;stroke:var(--gold-soft);stroke-width:1.8}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.logo{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.55rem;font-weight:700;letter-spacing:.18em;
+  background:linear-gradient(100deg,var(--gold-deep),var(--gold-soft),var(--gold),var(--gold-soft),var(--gold-deep)) 0/240%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 7s linear infinite;
+}
+.brand-text small{font-size:.63rem;color:var(--mute);letter-spacing:.04em}
+@keyframes shine{to{background-position:240%}}
+
+nav{display:flex;align-items:center;gap:18px}
+nav a{
+  font-size:.86rem;font-weight:500;color:var(--mute);position:relative;padding:6px 0;
+  transition:color .2s;white-space:nowrap;
+}
+nav a:hover,nav a.active{color:var(--ink)}
+nav a.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-soft));
+}
+.hdr-tools{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  height:36px;min-width:36px;padding:0 10px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);
+  font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:.2s;
+}
+.icon-btn:hover{border-color:var(--gold);background:var(--gold-dim);color:var(--gold-soft)}
+.cart-trigger{position:relative}
+.cart-count{
+  position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;
+  border-radius:99px;background:var(--gold);color:#121318;
+  font-size:.68rem;font-weight:800;display:grid;place-items:center;
+  opacity:0;transform:scale(.5);transition:.25s;
+}
+.cart-count.on{opacity:1;transform:scale(1)}
+#menuBtn{display:none}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:12px;border:1px solid var(--line-strong);
+  font-weight:700;font-size:.9rem;line-height:1.15;
+  background:linear-gradient(125deg,var(--gold) 0%,var(--gold-soft) 50%,var(--gold) 100%) 0/220%;
+  color:#13120e;transition:transform .22s,box-shadow .25s,background-position .55s,border-color .22s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);background-position:100%;box-shadow:0 14px 30px rgba(217,172,98,.26)}
+.btn.ghost{
+  background:var(--surface);color:var(--ink);border-color:var(--line);
+  backdrop-filter:var(--glass-blur);
+}
+.btn.ghost:hover{border-color:var(--gold);background:var(--gold-dim);color:var(--gold-soft);box-shadow:none}
+.btn.wa-btn{
+  background:linear-gradient(135deg,#25d366,#16a34a);border-color:rgba(34,197,94,.6);color:#041b0c;
+}
+.btn.wa-btn:hover{box-shadow:0 12px 28px rgba(34,197,94,.28);background-position:0}
+.btn.sm{padding:8px 13px;font-size:.79rem;border-radius:9px}
+.btn.added{
+  background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.55);color:var(--ok);
+}
+.btn.added:hover{background:rgba(52,211,153,.22);color:var(--ok);box-shadow:none}
+
+/* Section Headings */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 13px;border-radius:99px;
+  border:1px solid var(--line);background:var(--gold-dim);
+  color:var(--gold-soft);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:14px;
+}
+[data-theme="light"] .eyebrow{color:var(--gold-deep)}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 40px}
+.sec-head h2{font-size:clamp(1.75rem,3.6vw,2.65rem);font-weight:800;letter-spacing:-.03em;line-height:1.12}
+.sec-head p{color:var(--mute);margin-top:12px;font-size:1rem}
+
+/* Hero */
+.hero{
+  position:relative;padding:64px 0 46px;overflow:hidden;
+  background:
+    linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/72px 72px,
+    linear-gradient(to bottom,var(--line) 1px,transparent 1px) 0 0/72px 72px;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%,transparent 22%,var(--bg) 82%);
+}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.18fr .82fr;gap:42px;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px;border-radius:99px;border:1px solid var(--line-strong);
+  background:var(--surface);backdrop-filter:var(--glass-blur);
+  font-size:.78rem;font-weight:600;color:var(--gold-soft);margin-bottom:18px;
+}
+[data-theme="light"] .hero-badge{color:var(--gold-deep)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulseDot 2s infinite}
+@keyframes pulseDot{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h1{
+  font-size:clamp(2.25rem,5vw,4rem);font-weight:800;letter-spacing:-.035em;line-height:1.06;
+}
+.hero h1 .gold-txt{
+  background:linear-gradient(110deg,var(--gold-soft),var(--gold),var(--gold-soft));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lead{color:var(--mute);font-size:1.05rem;max-width:54ch;margin:20px 0 28px}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:.82rem;color:var(--mute);
+}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:2}
+
+/* Hero Visual Crest */
+.hero-visual{position:relative;display:grid;place-items:center;min-height:390px}
+.crest-card{
+  position:relative;width:min(380px,100%);aspect-ratio:1/1.05;border-radius:30px;
+  border:1px solid var(--line-strong);
+  background:linear-gradient(160deg,rgba(217,172,98,.11),rgba(18,21,29,.86) 55%,rgba(12,14,19,.96));
+  backdrop-filter:var(--glass-blur);box-shadow:var(--shadow);
+  display:grid;place-items:center;padding:26px;overflow:hidden;
+}
+[data-theme="light"] .crest-card{
+  background:linear-gradient(160deg,rgba(217,172,98,.16),rgba(255,253,248,.96) 60%,#f3ead9);
+}
+.crest-card::before{
+  content:"";position:absolute;width:250px;height:250px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,172,98,.26),transparent 68%);
+  animation:breathe 6s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.12);opacity:1}}
+.crest-svg{width:88%;max-width:290px;position:relative;z-index:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.4))}
+.orbit{transform-origin:160px 160px;animation:spin 28s linear infinite}
+.orbit.rev{animation:spinRev 22s linear infinite}
+.beam{transform-origin:160px 104px;animation:tilt 6s ease-in-out infinite}
+.pan{transform-box:fill-box;transform-origin:top center;animation:untilt 6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-5.5deg)}50%{transform:rotate(5.5deg)}}
+@keyframes untilt{0%,100%{transform:rotate(5.5deg)}50%{transform:rotate(-5.5deg)}}
+
+.float-chip{
+  position:absolute;z-index:2;
+  padding:11px 15px;border-radius:14px;
+  border:1px solid var(--line-strong);background:var(--surface-solid);
+  backdrop-filter:var(--glass-blur);box-shadow:0 16px 34px rgba(0,0,0,.32);
+  display:flex;align-items:center;gap:10px;font-size:.78rem;
+  animation:floatY 5s ease-in-out infinite;
+}
+.float-chip b{display:block;font-size:.98rem;color:var(--gold-soft)}
+[data-theme="light"] .float-chip b{color:var(--gold-deep)}
+.float-chip span{color:var(--mute);font-size:.72rem}
+.fc-1{top:20px;left:-14px;animation-delay:0s}
+.fc-2{bottom:30px;right:-14px;animation-delay:-2.5s}
+.fc-3{bottom:108px;left:-20px;animation-delay:-1.2s}
+.fc-ico{
+  width:34px;height:34px;border-radius:9px;background:var(--gold-dim);
+  display:grid;place-items:center;color:var(--gold);flex-shrink:0;
+}
+.fc-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Stats Strip */
+.stats-wrap{margin-top:16px;position:relative;z-index:2}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);border-radius:20px;
+  background:var(--surface);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.stat{padding:22px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.stat:last-child{border-right:0}
+.stat b{font-size:clamp(1.7rem,3vw,2.45rem);font-weight:800;letter-spacing:-.03em;color:var(--gold-soft);line-height:1.1}
+[data-theme="light"] .stat b{color:var(--gold-deep)}
+.stat span{font-size:.82rem;color:var(--mute)}
+
+/* MFO Marquee Ticker */
+.ticker{
+  margin-top:26px;overflow:hidden;position:relative;
+  border-block:1px solid var(--line);background:var(--bg-2);padding:14px 0;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+}
+.ticker-track{display:flex;gap:12px;width:max-content;animation:marquee 42s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.tick-pill{
+  border:1px solid var(--line);background:var(--surface);border-radius:99px;
+  padding:6px 14px;font-size:.79rem;font-weight:600;color:var(--mute);white-space:nowrap;
+  transition:.2s;
+}
+.tick-pill:hover{border-color:var(--gold);color:var(--gold-soft);background:var(--gold-dim)}
+
+/* Interactive Diagnostic Wizard */
+.wizard{
+  border:1px solid var(--line-strong);border-radius:26px;
+  background:linear-gradient(155deg,var(--surface),var(--bg-2));
+  backdrop-filter:var(--glass-blur);box-shadow:var(--shadow);
+  padding:34px;position:relative;overflow:hidden;
+}
+.wizard::before{
+  content:"";position:absolute;top:-80px;right:-80px;width:280px;height:280px;
+  border-radius:50%;background:radial-gradient(circle,rgba(217,172,98,.16),transparent 70%);pointer-events:none;
+}
+.wiz-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.wiz-steps{display:flex;gap:8px;align-items:center}
+.wiz-pip{width:28px;height:5px;border-radius:9px;background:var(--line);transition:.3s}
+.wiz-pip.on{background:linear-gradient(90deg,var(--gold),var(--gold-soft));width:44px}
+.wiz-q{font-size:clamp(1.18rem,2.4vw,1.5rem);font-weight:800;margin-bottom:18px;letter-spacing:-.02em}
+.wiz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.wiz-opt{
+  text-align:left;padding:18px 20px;border-radius:16px;
+  border:1px solid var(--line);background:var(--surface-solid);
+  transition:transform .2s,border-color .2s,background .2s;
+  display:flex;flex-direction:column;gap:5px;position:relative;
+}
+.wiz-opt:hover{transform:translateY(-3px);border-color:var(--gold);background:var(--surface-hover)}
+.wiz-opt strong{font-size:.96rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wiz-opt small{color:var(--mute);font-size:.81rem;line-height:1.45}
+.wiz-opt .arr{color:var(--gold);font-size:1.2rem}
+.wiz-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.wiz-card{
+  padding:18px;border-radius:16px;border:1px solid var(--line-strong);
+  background:var(--surface-solid);display:flex;flex-direction:column;gap:10px;
+}
+.wiz-card h4{font-size:1.02rem;font-weight:700}
+.wiz-card .price{font-size:1.18rem;font-weight:800;color:var(--gold-soft)}
+[data-theme="light"] .wiz-card .price{color:var(--gold-deep)}
+.wiz-card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+
+/* Spotlight Cards */
+.spot{position:relative;overflow:hidden}
+.spot::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(217,172,98,.13),transparent 60%);
+}
+.spot:hover::after{opacity:1}
+
+/* Catalog Controls */
+.controls{
+  border:1px solid var(--line);border-radius:20px;padding:18px;
+  background:var(--surface);backdrop-filter:var(--glass-blur);
+  display:flex;flex-direction:column;gap:14px;margin-bottom:20px;
+}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:center}
+.search-box{position:relative}
+.search-box svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--mute);fill:none;stroke-width:2;pointer-events:none}
+input[type="search"],input[type="text"],select,textarea{
+  width:100%;padding:12px 15px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface-solid);color:var(--ink);
+  font-size:.9rem;transition:border-color .2s,box-shadow .2s;
+}
+.search-box input{padding-left:42px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--surface-solid);gap:3px}
+.seg button{
+  border:0;background:none;color:var(--mute);padding:8px 11px;border-radius:9px;
+  font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:.2s;
+}
+.seg button.active{background:var(--gold-dim);color:var(--gold-soft)}
+[data-theme="light"] .seg button.active{color:var(--gold-deep)}
+.seg svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{
+  padding:7px 14px;border-radius:99px;border:1px solid var(--line);
+  background:var(--surface-solid);color:var(--mute);font-size:.79rem;font-weight:600;
+  transition:.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.chip:hover{border-color:var(--gold);color:var(--ink)}
+.chip.active{background:linear-gradient(120deg,var(--gold),var(--gold-soft));color:#14130f;border-color:transparent;font-weight:700}
+.count-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;color:var(--mute);font-size:.86rem;margin:0 4px 22px}
+
+.group{margin-top:34px}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.group-head h3{font-size:clamp(1.3rem,2.6vw,1.75rem);font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.group-head h3::before{content:"";width:5px;height:26px;border-radius:4px;background:linear-gradient(var(--gold-soft),var(--gold-deep))}
+.group-head span{font-size:.82rem;color:var(--mute)}
+
+/* Legal Cards */
+.legal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--surface);backdrop-filter:var(--glass-blur);
+  padding:22px;display:flex;flex-direction:column;gap:12px;
+  transition:transform .28s,border-color .28s,box-shadow .28s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:0 20px 42px rgba(0,0,0,.32)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ico{
+  width:46px;height:46px;border-radius:13px;
+  border:1px solid var(--line-strong);background:var(--gold-dim);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.ico svg{width:22px;height:22px;fill:none;stroke:var(--gold-soft);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="light"] .ico svg{stroke:var(--gold-deep)}
+.tag{
+  padding:4px 10px;border-radius:99px;font-size:.71rem;font-weight:700;
+  border:1px solid var(--line);color:var(--mute);background:var(--surface-solid);white-space:nowrap;
+}
+.tag.fast{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.09)}
+.tag.mid{color:var(--gold-soft);border-color:rgba(217,172,98,.35);background:rgba(217,172,98,.09)}
+[data-theme="light"] .tag.mid{color:var(--gold-deep)}
+.tag.slow{color:var(--cool);border-color:rgba(96,165,250,.35);background:rgba(96,165,250,.09)}
+.tag.ask{color:var(--warn);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.09)}
+.card h4{font-size:1.12rem;font-weight:800;line-height:1.25;letter-spacing:-.015em}
+.card .sub{font-size:.78rem;color:var(--mute);margin-top:-6px}
+.card .desc{font-size:.86rem;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:11px}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price{font-size:1.35rem;font-weight:800;color:var(--gold-soft);letter-spacing:-.02em}
+[data-theme="light"] .price{color:var(--gold-deep)}
+.card-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card-acts .wa-span{grid-column:1/-1}
+
+/* MFO Grid & Table */
+.mfo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mfo-card{
+  border:1px solid var(--line);border-radius:16px;padding:17px;
+  background:var(--surface);backdrop-filter:var(--glass-blur);
+  display:flex;flex-direction:column;gap:10px;
+  transition:transform .24s,border-color .24s,box-shadow .24s;
+}
+.mfo-card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 16px 34px rgba(0,0,0,.28)}
+.mfo-card.in-cart{border-color:rgba(52,211,153,.5);box-shadow:0 0 0 1px rgba(52,211,153,.22) inset}
+.mfo-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mfo-num{font-size:.72rem;font-weight:700;color:var(--mute);opacity:.8}
+.mfo-card h4{font-size:1.05rem;font-weight:800;letter-spacing:-.015em}
+.mfo-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.mfo-meta .price{font-size:1.15rem}
+.mfo-acts{display:flex;gap:7px}
+.mfo-acts .btn{flex:1;padding:8px 10px}
+.mfo-acts .info-btn{flex:0 0 38px;padding:8px}
+
+.table-wrap{
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:var(--surface);backdrop-filter:var(--glass-blur);box-shadow:var(--shadow);
+}
+.row{
+  display:grid;grid-template-columns:46px 1.6fr 1fr 1fr 290px;gap:12px;align-items:center;
+  padding:13px 18px;border-bottom:1px solid var(--line);transition:background .2s,box-shadow .2s;
+}
+.row:last-child{border-bottom:0}
+.row:not(.th):hover{background:var(--gold-dim);box-shadow:inset 4px 0 var(--gold)}
+.row.in-cart{background:rgba(52,211,153,.06);box-shadow:inset 4px 0 var(--ok)}
+.row.th{
+  background:rgba(217,172,98,.08);color:var(--gold-soft);font-size:.76rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding-block:14px;
+}
+[data-theme="light"] .row.th{color:var(--gold-deep)}
+.row .price{font-size:1.02rem}
+.row-acts{display:flex;gap:7px;justify-content:flex-end}
+
+/* Steps Timeline */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;list-style:none}
+.step{
+  border:1px solid var(--line);border-radius:18px;padding:24px;
+  background:var(--surface);backdrop-filter:var(--glass-blur);
+  position:relative;transition:transform .25s,border-color .25s;
+}
+.step:hover{transform:translateY(-4px);border-color:var(--gold)}
+.step-n{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-soft));
+  color:#14130f;font-weight:800;font-size:1.05rem;
+  display:grid;place-items:center;margin-bottom:16px;
+}
+.step h4{font-size:1.04rem;font-weight:800;margin-bottom:6px}
+.step p{color:var(--mute);font-size:.87rem}
+
+/* About & Safety Bento */
+.bento{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.bento-card{
+  border:1px solid var(--line);border-radius:22px;padding:30px;
+  background:var(--surface);backdrop-filter:var(--glass-blur);
+}
+.bento-card.accent{border-color:var(--line-strong);background:linear-gradient(155deg,rgba(217,172,98,.11),var(--surface))}
+.bento-card h3{font-size:1.45rem;font-weight:800;margin-bottom:12px;letter-spacing:-.02em}
+.bento-card p{color:var(--mute);margin-bottom:12px}
+.check-list{list-style:none;display:grid;gap:11px;margin-top:16px}
+.check-item{
+  display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface-solid);cursor:pointer;transition:.2s;font-size:.88rem;
+}
+.check-item:hover{border-color:var(--gold)}
+.check-item input{width:17px;height:17px;accent-color:var(--gold);margin-top:2px;flex-shrink:0}
+.safety-grid{display:grid;gap:11px;margin-top:14px}
+.safety-item{
+  display:flex;gap:12px;align-items:flex-start;padding:12px 14px;
+  border-radius:12px;background:var(--surface-solid);border:1px solid var(--line);
+  font-size:.85rem;color:var(--mute);
+}
+.safety-item b{color:var(--ink);display:block;font-size:.87rem;margin-bottom:2px}
+.safety-item svg{width:19px;height:19px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0;margin-top:2px}
+
+/* FAQ Accordion */
+.faq-list{max-width:820px;margin:auto;display:grid;gap:11px}
+.faq-item{
+  border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  backdrop-filter:var(--glass-blur);overflow:hidden;transition:border-color .2s;
+}
+.faq-item.open{border-color:var(--line-strong)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:18px 22px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  font-weight:700;font-size:.96rem;
+}
+.faq-plus{
+  width:28px;height:28px;border-radius:8px;border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--gold);flex-shrink:0;transition:transform .28s,background .2s;
+}
+.faq-item.open .faq-plus{transform:rotate(45deg);background:var(--gold-dim)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden}
+.faq-a p{padding:0 22px 18px;color:var(--mute);font-size:.9rem}
+
+/* Footer */
+footer{
+  margin-top:40px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,var(--bg-2),var(--bg));padding:64px 0 42px;
+}
+.foot-card{
+  border:1px solid var(--line-strong);border-radius:26px;padding:42px 30px;text-align:center;
+  background:linear-gradient(160deg,rgba(217,172,98,.11),var(--surface));
+  box-shadow:var(--shadow);margin-bottom:32px;
+}
+.foot-card h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;margin-bottom:10px}
+.foot-card p{color:var(--mute);max-width:52ch;margin:0 auto 24px}
+.foot-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--mute);padding-top:20px;border-top:1px solid var(--line)}
+
+/* Floating Cart Dock */
+.dock{
+  position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;
+  transform:translate(-50%,130%);opacity:0;pointer-events:none;
+  width:min(680px,calc(100% - 28px));
+  border:1px solid var(--line-strong);border-radius:18px;
+  background:rgba(18,22,30,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 22px 54px rgba(0,0,0,.55);
+  padding:12px 14px 12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s;
+}
+[data-theme="light"] .dock{background:rgba(255,253,248,.95);box-shadow:0 18px 40px rgba(30,22,10,.2)}
+.dock.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.dock-info{display:flex;flex-direction:column;line-height:1.25}
+.dock-info strong{font-size:.9rem}
+.dock-info span{font-size:.78rem;color:var(--gold-soft)}
+[data-theme="light"] .dock-info span{color:var(--gold-deep)}
+
+/* Floating Action Buttons */
+.fab-col{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:24;display:flex;flex-direction:column;gap:10px}
+.fab{
+  width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);transition:.22s;
+}
+.fab.wa{background:linear-gradient(135deg,#25d366,#16a34a);animation:pulseWa 2.6s infinite}
+.fab.wa svg{width:27px;height:27px;fill:#fff}
+.fab.top{
+  height:42px;width:54px;border-radius:12px;background:var(--surface-solid);
+  border:1px solid var(--line);color:var(--gold);opacity:0;pointer-events:none;transform:translateY(8px);
+}
+.fab.top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab:hover{transform:translateY(-3px)}
+@keyframes pulseWa{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%,100%{box-shadow:0 0 0 16px rgba(34,197,94,0)}}
+
+/* Modal & Cart Drawer */
+dialog{
+  margin:auto;width:min(580px,94vw);max-height:90vh;overflow:auto;
+  border:1px solid var(--line-strong);border-radius:24px;
+  background:var(--surface-solid);color:var(--ink);padding:28px;box-shadow:var(--shadow);
+}
+dialog::backdrop{background:rgba(4,5,8,.74);backdrop-filter:blur(6px)}
+dialog[open]{animation:popIn .28s cubic-bezier(.22,1,.36,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.dlg-x{
+  position:sticky;top:0;float:right;width:36px;height:36px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:1.3rem;display:grid;place-items:center;
+}
+.dlg-x:hover{border-color:var(--gold);color:var(--gold)}
+dialog h3{font-size:1.45rem;font-weight:800;padding-right:44px;margin-bottom:6px;line-height:1.2}
+dialog p{color:var(--mute);margin:12px 0;font-size:.93rem}
+dialog ul{margin:8px 0 16px 20px;color:var(--mute);font-size:.9rem}
+dialog li{margin:4px 0}
+.dlg-box{
+  margin:14px 0;padding:14px 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--bg-2);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+}
+.dlg-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dlg-acts .btn{flex:1 1 180px}
+
+.drawer-backdrop{
+  position:fixed;inset:0;z-index:40;background:rgba(4,5,8,.68);backdrop-filter:blur(5px);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(440px,95vw);
+  background:var(--surface-solid);border-left:1px solid var(--line-strong);
+  box-shadow:-24px 0 60px rgba(0,0,0,.5);
+  transform:translateX(100%);transition:transform .32s cubic-bezier(.22,1,.36,1);
+  display:flex;flex-direction:column;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-h{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-h h3{font-size:1.2rem;font-weight:800}
+.drawer-b{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:var(--bg-2);
+}
+.cart-item b{font-size:.9rem;display:block}
+.cart-item small{color:var(--mute);font-size:.76rem}
+.cart-item .rm{border:0;background:rgba(239,68,68,.12);color:#f87171;width:30px;height:30px;border-radius:8px;font-size:1rem;flex-shrink:0}
+.drawer-f{padding:18px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg-2);display:flex;flex-direction:column;gap:10px}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;font-size:.92rem}
+.total-line strong{font-size:1.3rem;color:var(--gold-soft)}
+[data-theme="light"] .total-line strong{color:var(--gold-deep)}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;top:86px;z-index:60;
+  transform:translate(-50%,-18px);opacity:0;pointer-events:none;
+  padding:11px 18px;border-radius:12px;border:1px solid var(--line-strong);
+  background:var(--surface-solid);color:var(--gold-soft);font-size:.85rem;font-weight:700;
+  box-shadow:var(--shadow);transition:.25s;
+}
+[data-theme="light"] #toast{color:var(--gold-deep)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Empty State */
+.empty{text-align:center;padding:42px 20px;border:1px dashed var(--line-strong);border-radius:18px;color:var(--mute)}
+
+/* Responsive */
+@media(max-width:1120px){
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:16px 20px;background:var(--surface-solid);border-bottom:1px solid var(--line-strong);box-shadow:var(--shadow)}
+  nav.open{display:flex}
+  nav a{padding:11px 12px;border-radius:10px}
+  nav a:hover{background:var(--gold-dim)}
+  nav a.active::after{display:none}
+  #menuBtn{display:inline-flex}
+  .hdr-cta{display:none}
+}
+@media(max-width:960px){
+  .hero .wrap,.bento{grid-template-columns:1fr}
+  .hero-visual{min-height:auto;padding:10px 0 20px}
+  .fc-1{left:0;top:10px}.fc-2{right:0;bottom:14px}.fc-3{display:none}
+  .stats,.steps{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .tools{grid-template-columns:1fr 1fr}
+  .search-box{grid-column:1/-1}
+}
+@media(max-width:760px){
+  section{padding:58px 0}
+  .wizard{padding:22px 18px}
+  .row.th{display:none}
+  .row{grid-template-columns:30px 1fr auto;gap:6px 10px;padding:14px}
+  .row .term-cell{grid-column:2;grid-row:2}
+  .row .price-cell{grid-column:3;grid-row:1/3;text-align:right}
+  .row-acts{grid-column:1/-1;justify-content:stretch;margin-top:6px}
+  .row-acts .btn{flex:1}
+  .fab-col{bottom:calc(92px + env(safe-area-inset-bottom))}
+  .dock.show ~ .fab-col{bottom:calc(98px + env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){
+  .stats,.steps,.tools,.card-acts{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:0}
+  .brand-text small{display:none}
+  .hero-acts .btn{flex:1 1 100%}
+  .card-acts .wa-span{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<a class="brand" href="#home"><span class="logo">ARAI</span><small>Қаржылық және заңгерлік көмек</small></a>
-<button id="menu" aria-label="Мәзір">☰</button>
-<nav id="nav">
-<a href="#home">Басты бет</a><a href="#about">Біз туралы</a><a href="#catalog">Барлық қызметтер</a><a href="#legal">Заңгерлік көмек</a><a href="#mfo">Графикке қою</a><a href="#faq">Сұрақтар</a><a href="#contact">Байланыс</a>
-</nav>
-<a class="btn cta wa" href="https://wa.me/77716574345">Кеңес алу</a>
-</div></header>
+<div id="progress"></div>
+
+<header>
+  <div class="wrap nav-row">
+    <a class="brand" href="#home">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7l8-2 8 2M4 7l-2.5 6a3.5 3.5 0 0 0 5 0L4 7zm16 0l-2.5 6a3.5 3.5 0 0 0 5 0L20 7z"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="logo">ARAI</span>
+        <small data-i18n="brandSub">Қаржылық және заңгерлік көмек</small>
+      </div>
+    </a>
+
+    <nav id="nav">
+      <a href="#home" data-i18n="navHome">Басты бет</a>
+      <a href="#finder" data-i18n="navFinder">Шешім таңдау</a>
+      <a href="#catalog" data-i18n="navCatalog">Қызметтер</a>
+      <a href="#mfo" data-i18n="navMfo">Графикке қою</a>
+      <a href="#about" data-i18n="navAbout">Біз туралы</a>
+      <a href="#faq" data-i18n="navFaq">Сұрақтар</a>
+      <a href="#contact" data-i18n="navContact">Байланыс</a>
+    </nav>
+
+    <div class="hdr-tools">
+      <button class="icon-btn" id="langBtn" aria-label="Тілді ауыстыру">РУС</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Теманы ауыстыру">☀️</button>
+      <button class="icon-btn cart-trigger" id="cartOpenBtn" aria-label="Менің өтінішім">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9l2 2 4-4"/></svg>
+        <span class="cart-count" id="hdrCount">0</span>
+      </button>
+      <a class="btn sm hdr-cta wa-general" href="https://wa.me/77716574345" data-i18n="navCta">Кеңес алу</a>
+      <button class="icon-btn" id="menuBtn" aria-label="Мәзір">☰</button>
+    </div>
+  </div>
+</header>
 
 <main>
-<div class="hero" id="home">
-<svg class="ribbon" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path stroke-width="5" d="M-20 430C250 520 420 380 700 450S1100 420 1220 260"/><path stroke-width="1.5" d="M-20 465C260 540 450 410 720 478S1120 450 1220 300"/></svg>
-<div class="wrap">
-<div>
-<h1>Сіздің мәселеңізге тиімді шешім!</h1>
-<p><b>ARAI — Қаржылық және заңгерлік көмек.</b> Арест, банкроттық, МҚҰ қарызын графикке қою және жәрдемақы рәсімдеу бойынша кеңес пен құжаттарға көмек.</p>
-<div class="acts">
-<a class="btn" href="#catalog">Қызметті таңдау</a>
-<a class="btn ghost wa" href="https://wa.me/77716574345">WhatsApp-қа жазу</a>
-<a class="btn ghost" href="https://instagram.com/arai_aueskhanovna" target="_blank" rel="noopener">Instagram</a>
-</div>
-</div>
-<svg class="scales" viewBox="0 0 320 300" role="img" aria-label="Алтын таразы" fill="none" stroke="#b07f26" stroke-linecap="round">
-<path d="M160 45V260M115 275H205M135 260H185" stroke-width="10"/>
-<g class="beam">
-<path d="M60 62Q160 40 260 62" stroke-width="7"/>
-<g class="p1"><path d="M60 62L25 160H95Z" stroke-width="2"/><path d="M20 160Q60 208 100 160Z" fill="#e2b65c" stroke-width="3"/></g>
-<g class="p2"><path d="M260 62L225 160H295Z" stroke-width="2"/><path d="M220 160Q260 208 300 160Z" fill="#e2b65c" stroke-width="3"/></g>
-</g>
-<circle cx="160" cy="45" r="13" fill="#e2b65c" stroke-width="4"/>
-</svg>
-</div>
-</div>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <div class="hero-badge"><span class="dot"></span><span data-i18n="heroBadge">Заң аясындағы қаржылық және құқықтық қолдау</span></div>
+        <h1 data-i18n-html="heroTitle">Сіздің мәселеңізге <span class="gold-txt">тиімді шешім!</span></h1>
+        <p class="lead" data-i18n="heroLead">ARAI — арестті шешу, банкроттық, 36 МҚҰ / коллекторлық агенттік қарызын графикке қою және жәрдемақы рәсімдеу бойынша кеңес пен құжаттарға көмек.</p>
+        <div class="hero-acts">
+          <a class="btn" href="#finder" data-i18n="heroBtn1">30 секундта шешім табу</a>
+          <a class="btn ghost" href="#catalog" data-i18n="heroBtn2">Барлық 43 қызмет</a>
+          <a class="btn wa-btn wa-general" href="https://wa.me/77716574345" data-i18n="heroBtn3">WhatsApp-қа жазу</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span data-i18n="meta1">Бағалар мен мерзімдер ашық көрсетілген</span></span>
+          <span><svg viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><span data-i18n="meta2">SMS-код пен құпия сөз сұралмайды</span></span>
+          <span><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><button type="button" class="copy-phone" style="background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong)">+7 771 657 4345</button></span>
+        </div>
+      </div>
 
-<div class="wrap"><div class="stats">
-<div><b data-n="43">43</b>қызмет түрі</div>
-<div><b data-n="36">36</b>МҚҰ / КА бойынша график</div>
-<div><b data-n="7">7</b>заңгерлік және қаржылық қызмет</div>
-<div><b data-n="1">1</b>батырмамен WhatsApp өтініші</div>
-</div></div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="float-chip fc-1">
+          <div class="fc-ico"><svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <div><b>1–2</b><span data-i18n="fc1">күннен бастап</span></div>
+        </div>
+        <div class="float-chip fc-3">
+          <div class="fc-ico"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <div><b>36 МҚҰ</b><span data-i18n="fc3">графикке қою</span></div>
+        </div>
+        <div class="float-chip fc-2">
+          <div class="fc-ico"><svg viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg></div>
+          <div><b>1 click</b><span data-i18n="fc2">дайын WhatsApp өтініші</span></div>
+        </div>
 
-<section><div class="wrap">
-<h2>Біз қандай көмектесе аламыз?</h2>
-<div class="problems" id="problems"></div>
-</div></section>
+        <div class="crest-card">
+          <svg class="crest-svg" viewBox="0 0 320 320" fill="none">
+            <defs>
+              <linearGradient id="gGold" x1="40" y1="20" x2="280" y2="300" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f7e2b2"/>
+                <stop offset=".5" stop-color="#d9ac62"/>
+                <stop offset="1" stop-color="#9e6f22"/>
+              </linearGradient>
+            </defs>
+            <g class="orbit"><circle cx="160" cy="160" r="140" stroke="url(#gGold)" stroke-opacity=".35" stroke-dasharray="6 10" stroke-width="1.5"/></g>
+            <g class="orbit rev"><circle cx="160" cy="160" r="118" stroke="url(#gGold)" stroke-opacity=".22" stroke-dasharray="28 14" stroke-width="1"/></g>
+            <circle cx="160" cy="160" r="96" stroke="url(#gGold)" stroke-opacity=".2" stroke-width="1"/>
+            <path d="M160 82V244M122 254H198M136 244H184" stroke="url(#gGold)" stroke-width="6.5" stroke-linecap="round"/>
+            <g class="beam">
+              <path d="M84 104Q160 86 236 104" stroke="url(#gGold)" stroke-width="4.5" stroke-linecap="round"/>
+              <g class="pan">
+                <path d="M84 104L56 176H112Z" stroke="url(#gGold)" stroke-opacity=".85" stroke-width="1.6"/>
+                <path d="M52 176Q84 214 116 176Z" fill="url(#gGold)" fill-opacity=".88" stroke="#f7e2b2" stroke-width="1.4"/>
+              </g>
+              <g class="pan">
+                <path d="M236 104L208 176H264Z" stroke="url(#gGold)" stroke-opacity=".85" stroke-width="1.6"/>
+                <path d="M204 176Q236 214 268 176Z" fill="url(#gGold)" fill-opacity=".88" stroke="#f7e2b2" stroke-width="1.4"/>
+              </g>
+            </g>
+            <circle cx="160" cy="84" r="11" fill="url(#gGold)" stroke="#f7e2b2" stroke-width="2"/>
+            <text x="160" y="294" text-anchor="middle" fill="#d9ac62" font-family="Cormorant Garamond,Georgia,serif" font-size="22" font-weight="700" letter-spacing="8">ARAI</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="about" id="about"><div class="wrap">
-<h2>Біз туралы</h2>
-<p>ARAI қаржылық қиындыққа тап болған адамдарға жағдайын түсінуге және заң аясындағы жолдарды қарастыруға көмектеседі.</p>
-<p><b>Заңдық көмек, қаржылық шешімдер, сенімді қолдау.</b> Жылдам қызмет, жеке кеңес және құжаттар бойынша көмек.</p>
-<p>Сенің құқықтарың — біздің қолдауымыз!</p>
-</div></section>
+  <!-- STATS -->
+  <div class="wrap stats-wrap reveal">
+    <div class="stats">
+      <div class="stat"><b class="num" data-n="43">43</b><span data-i18n="st1">Прайстағы барлық қызмет түрі</span></div>
+      <div class="stat"><b class="num" data-n="36">36</b><span data-i18n="st2">МҚҰ / КА бойынша графикке қою</span></div>
+      <div class="stat"><b class="num" data-n="7">7</b><span data-i18n="st3">Заңгерлік және қаржылық қызмет</span></div>
+      <div class="stat"><b class="num">5 000 ₸</b><span data-i18n="st4">Минималды қызмет құнынан бастап</span></div>
+    </div>
+  </div>
 
-<section id="catalog"><div class="wrap">
-<h2>Барлық қызметтер</h2>
-<div class="tools">
-<input id="q" type="search" placeholder="Іздеу: арест, банкроттық, Займер…" aria-label="Қызмет іздеу">
-<select id="cat" aria-label="Санат"><option value="all">Барлық санат</option><option value="legal">Заңгерлік және қаржылық</option><option value="mfo">МҚҰ / КА графикке қою</option></select>
-<select id="sort" aria-label="Сұрыптау"><option value="0">Прайс реті бойынша</option><option value="1">Алдымен арзаны</option><option value="-1">Алдымен қымбаты</option></select>
-</div>
-<p id="count" aria-live="polite"></p>
-<div class="group" id="legal"><h2>Заңгерлік және қаржылық көмек</h2><div class="grid"></div></div>
-<div class="group" id="mfo"><h2>МҚҰ / Коллекторлық агенттіктерге графикке қою</h2><div class="grid"></div></div>
-<p style="text-align:center;margin-top:24px"><small>Шарттар мен мерзімдер алдын ала нақтыланады. Қызмет нәтижесіне кепілдік берілмейді.</small></p>
-</div></section>
+  <!-- TICKER -->
+  <div class="ticker" aria-label="МҚҰ тізімі">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
 
-<section><div class="wrap">
-<h2>Жұмыс қалай жүреді</h2>
-<ol class="steps">
-<li><h3>Қызметті таңдау</h3><p>Мәселеңізге сәйкес қызметті тауып, сипаттамасын оқисыз.</p></li>
-<li><h3>Өтініш жіберу</h3><p>WhatsApp-та дайын тұрған хабарламаны жібересіз.</p></li>
-<li><h3>Жағдайды талдау</h3><p>Қажетті құжаттар, баға мен мерзім алдын ала нақтыланады.</p></li>
-<li><h3>Құжаттармен жұмыс</h3><p>Келісілген қызмет бойынша заң аясында көмек көрсетіледі.</p></li>
-</ol>
-</div></section>
+  <!-- DIAGNOSTIC WIZARD -->
+  <section id="finder" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" data-i18n="wizEyebrow">Интерактивті көмекші</div>
+        <h2 data-i18n="wizTitle">Қай қызмет сізге сай келетінін 30 секундта біліңіз</h2>
+        <p data-i18n="wizSub">Жағдайыңызды таңдаңыз — біз сәйкес қызметтерді, бағасы мен мерзімін бірден шығарып береміз.</p>
+      </div>
+      <div class="wizard" id="wizard"></div>
+    </div>
+  </section>
 
-<section id="faq"><div class="wrap">
-<h2>Жиі қойылатын сұрақтар</h2>
-<details><summary>Өтінішті қалай беремін?</summary><p>Қызметті таңдап, «WhatsApp арқылы өтініш беру» батырмасын басыңыз. Дайын хабарлама ашылады, сізге тек «Жіберу» батырмасын басу қалады.</p></details>
-<details><summary>Арест міндетті түрде алына ма?</summary><p>Кепілдік берілмейді. Нәтиже аресттің негізіне, құжаттарға және уәкілетті тұлғалардың шешіміне байланысты.</p></details>
-<details><summary>Банкроттық немесе төлем кестесі міндетті түрде бекітіле ме?</summary><p>Жоқ. Банкроттық заң талаптарына сай қаралады, ал төлем кестесі туралы шешімді ұйым қабылдайды.</p></details>
-<details><summary>Қандай құжаттар қажет?</summary><p>Қызметке байланысты. Әдетте жеке куәлік, қарыз шарты немесе арест туралы хабарлама сұралуы мүмкін. Нақты тізім WhatsApp арқылы айтылады. Құпия сөздер мен SMS кодтарын ешкімге жібермеңіз.</p></details>
-<details><summary>Мемлекеттік өтініштерді өзім бере аламын ба?</summary><p>Иә. eGov және enbek.kz арқылы өтініштерді өзіңіз де бере аласыз. Сайттағы баға — біздің кеңес пен құжаттар бойынша көмегіміз үшін.</p></details>
-</div></section>
+  <!-- CATALOG -->
+  <section id="catalog">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow" data-i18n="catEyebrow">Толық каталог</div>
+        <h2 data-i18n="catTitle">Барлық қызметтер мен прайс-лист</h2>
+        <p data-i18n="catSub">Бірнеше қызметті «+ Өтінішке» батырмасымен жинап, WhatsApp-қа бір-ақ хабарламамен жіберуге болады.</p>
+      </div>
+
+      <div class="controls reveal">
+        <div class="tools">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="q" type="search" placeholder="Іздеу: арест, банкрот, Займер, zaymer, Кешби…" aria-label="Қызмет іздеу">
+          </div>
+          <select id="cat" aria-label="Санат">
+            <option value="all" data-i18n="optAll">Барлық санат (43)</option>
+            <option value="legal" data-i18n="optLegal">Заңгерлік және қаржылық (7)</option>
+            <option value="mfo" data-i18n="optMfo">МҚҰ / КА графикке қою (36)</option>
+          </select>
+          <select id="sort" aria-label="Сұрыптау">
+            <option value="default" data-i18n="sortDef">Прайс реті бойынша</option>
+            <option value="asc" data-i18n="sortAsc">Алдымен арзаны</option>
+            <option value="desc" data-i18n="sortDesc">Алдымен қымбаты</option>
+            <option value="fast" data-i18n="sortFast">Алдымен жылдамы</option>
+          </select>
+          <div class="seg" role="group" aria-label="Көрініс">
+            <button type="button" id="viewGrid" class="active" title="Карточка"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+            <button type="button" id="viewTable" title="Кесте"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          </div>
+        </div>
+        <div class="chips" id="chips">
+          <button type="button" class="chip active" data-f="all" data-i18n="fAll">Барлығы</button>
+          <button type="button" class="chip" data-f="fast" data-i18n="fFast">⚡ Жылдам (1–2 күн)</button>
+          <button type="button" class="chip" data-f="mid" data-i18n="fMid">⏱ 2–5 күн</button>
+          <button type="button" class="chip" data-f="slow" data-i18n="fSlow">📅 6+ күн</button>
+          <button type="button" class="chip" data-f="budget" data-i18n="fBudget">💰 13 000 ₸ дейін</button>
+          <button type="button" class="chip" data-f="cart" id="chipCart" data-i18n="fCart">✓ Таңдалғандар (0)</button>
+        </div>
+      </div>
+
+      <div class="count-bar">
+        <span id="countText" aria-live="polite"></span>
+        <button type="button" class="btn ghost sm" id="resetBtn" hidden data-i18n="resetFilters">Сүзгіні тазалау</button>
+      </div>
+
+      <div class="group" id="legal">
+        <div class="group-head">
+          <h3 data-i18n="legalHead">Заңгерлік және қаржылық көмек</h3>
+          <span id="legalCount"></span>
+        </div>
+        <div class="legal-grid" id="legalList"></div>
+      </div>
+
+      <div class="group" id="mfo">
+        <div class="group-head">
+          <h3 data-i18n="mfoHead">МҚҰ / Коллекторлық агенттіктерге графикке қою</h3>
+          <span id="mfoCount"></span>
+        </div>
+        <div id="mfoList"></div>
+      </div>
+
+      <p style="text-align:center;color:var(--mute);font-size:.82rem;margin-top:26px" data-i18n="catalogNote">Шарттар мен мерзімдер алдын ала нақтыланады. Қызмет нәтижесіне кепілдік берілмейді.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" data-i18n="stepEyebrow">Жұмыс барысы</div>
+        <h2 data-i18n="stepTitle">Жұмыс қалай жүреді</h2>
+      </div>
+      <ol class="steps">
+        <li class="step spot"><div class="step-n">01</div><h4 data-i18n="s1t">Қызметті таңдау</h4><p data-i18n="s1d">Каталогтан немесе диагностика арқылы қажетті қызметтерді тауып, сипаттамасын оқисыз.</p></li>
+        <li class="step spot"><div class="step-n">02</div><h4 data-i18n="s2t">Бір өтінішпен жіберу</h4><p data-i18n="s2d">Бір немесе бірнеше қызметті таңдап, дайын хабарламаны WhatsApp арқылы жібересіз.</p></li>
+        <li class="step spot"><div class="step-n">03</div><h4 data-i18n="s3t">Жағдайды талдау</h4><p data-i18n="s3d">Қажетті құжаттар тізімі, нақты баға мен мерзім алдын ала келісіледі.</p></li>
+        <li class="step spot"><div class="step-n">04</div><h4 data-i18n="s4t">Құжаттармен жұмыс</h4><p data-i18n="s4d">Келісілген қызмет бойынша заң аясында кеңес пен құжаттық сүйемелдеу көрсетіледі.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ABOUT + DOCUMENT CHECKLIST + SAFETY -->
+  <section id="about" class="reveal">
+    <div class="wrap">
+      <div class="bento">
+        <div class="bento-card accent spot">
+          <div class="eyebrow" data-i18n="aboutEye">Біз туралы</div>
+          <h3 data-i18n="aboutTitle">ARAI — қаржылық қиындықта сенімді қолдау</h3>
+          <p data-i18n="aboutP1">Біз қаржылық қиындыққа тап болған адамдарға жағдайын анық түсінуге және заң аясындағы қолжетімді жолдарды қарастыруға көмектесеміз.</p>
+          <p data-i18n="aboutP2">Жылдам қызмет, жеке кеңес және құжаттар бойынша көмек. Сенің құқықтарың — біздің қолдауымыз!</p>
+
+          <h4 style="margin-top:22px;font-size:.98rem;font-weight:800" data-i18n="chkTitle">Өтініш алдындағы чек-лист (WhatsApp-қа автоматты қосылады):</h4>
+          <ul class="check-list" id="docChecklist"></ul>
+        </div>
+
+        <div class="bento-card spot">
+          <div class="eyebrow" data-i18n="safeEye">Ашықтық және қауіпсіздік</div>
+          <h3 data-i18n="safeTitle">Маңызды ескертулер</h3>
+          <div class="safety-grid">
+            <div class="safety-item">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <div><b data-i18n="sf1t">Құпия сөздерді жібермеңіз</b><span data-i18n="sf1d">SMS-кодтар мен банк/eGov құпия сөздерін ешкімге жібермеуді сұраймыз.</span></div>
+            </div>
+            <div class="safety-item">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div><b data-i18n="sf2t">Кепілдік туралы ашық ақпарат</b><span data-i18n="sf2d">Арест, банкроттық немесе төлем кестесі туралы шешімді уәкілетті орган/ұйым қабылдайды.</span></div>
+            </div>
+            <div class="safety-item">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+              <div><b data-i18n="sf3t">eGov және enbek.kz</b><span data-i18n="sf3d">Мемлекеттік өтініштерді өзіңіз де бере аласыз. Баға — біздің кеңес пен құжатқа көмегіміз үшін.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="reveal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">FAQ</div>
+        <h2 data-i18n="faqTitle">Жиі қойылатын сұрақтар</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
 </main>
 
-<footer id="contact"><div class="wrap">
-<h2>Байланыс</h2>
-<p>Сұрақтарыңыз болса — хабарласыңыз!</p>
-<div class="acts">
-<a class="btn wa" href="https://wa.me/77716574345">WhatsApp: +7 771 657 4345</a>
-<a class="btn ghost" href="tel:+77716574345">Қоңырау шалу</a>
-<a class="btn ghost" href="https://instagram.com/arai_aueskhanovna" target="_blank" rel="noopener">@arai_aueskhanovna</a>
-</div>
-<p>ARAI — Қаржылық және заңгерлік көмек</p>
-</div></footer>
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-card">
+      <div class="eyebrow" data-i18n="conEye">Байланыс</div>
+      <h2 data-i18n="conTitle">Сұрақтарыңыз болса — хабарласыңыз!</h2>
+      <p data-i18n="conSub">Жағдайыңызды WhatsApp-та сипаттаңыз немесе телефон арқылы тікелей хабарласыңыз.</p>
+      <div class="foot-acts">
+        <a class="btn wa-btn wa-general" href="https://wa.me/77716574345">WhatsApp: +7 771 657 4345</a>
+        <a class="btn ghost" href="tel:+77716574345" data-i18n="btnCall">Қоңырау шалу</a>
+        <button type="button" class="btn ghost copy-phone" data-i18n="btnCopy">Нөмірді көшіру</button>
+        <a class="btn ghost" href="https://instagram.com/arai_aueskhanovna" target="_blank" rel="noopener">Instagram: @arai_aueskhanovna</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span><strong style="color:var(--gold-soft)">ARAI</strong> — <span data-i18n="brandSub">Қаржылық және заңгерлік көмек</span></span>
+      <span data-i18n="footNote">Ақпараттық сипатта. Шарттар алдын ала нақтыланады.</span>
+    </div>
+  </div>
+</footer>
 
-<a class="fab wa" href="https://wa.me/77716574345" aria-label="WhatsApp-қа жазу"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm5 14c-.3.8-1.500 1.500-2.300 1.500-2.700.200-7.500-3.800-7.700-7 0-1 .6-2.300 1.400-2.600h.9l1.200 2.800-.8 1.200c.9 1.800 2.300 3.100 4.200 3.900l1-1.200 2.300 1.100z"/></svg></a>
+<!-- Floating Cart Dock -->
+<div class="dock" id="dock" aria-live="polite">
+  <div class="dock-info">
+    <strong id="dockTitle">Таңдалды: 0 қызмет</strong>
+    <span class="num" id="dockTotal">0 ₸</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button type="button" class="btn ghost sm" id="dockOpenBtn" data-i18n="dockReview">Қарау</button>
+    <button type="button" class="btn wa-btn sm" id="dockWaBtn">WhatsApp →</button>
+  </div>
+</div>
+
+<!-- Floating Action Buttons -->
+<div class="fab-col">
+  <button type="button" class="fab top" id="topBtn" aria-label="Жоғары көтерілу">↑</button>
+  <a class="fab wa wa-general" href="https://wa.me/77716574345" aria-label="WhatsApp-қа жазу">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5 14c-.3.8-1.5 1.5-2.3 1.5-2.7.2-7.5-3.8-7.7-7 0-1 .6-2.3 1.4-2.6h.9l1.2 2.8-.8 1.2c.9 1.8 2.3 3.1 4.2 3.9l1-1.2 2.3 1.1z"/></svg>
+  </a>
+</div>
+
+<!-- Service Detail Modal -->
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 
+<!-- Bundle Drawer -->
+<div class="drawer-backdrop" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-label="Менің өтінішім">
+  <div class="drawer-h">
+    <h3 data-i18n="cartTitle">Менің өтінішім</h3>
+    <button type="button" class="dlg-x" id="drawerClose" style="position:static;float:none" aria-label="Жабу">×</button>
+  </div>
+  <div class="drawer-b">
+    <div id="cartItems"></div>
+    <div style="margin-top:6px">
+      <label for="userName" style="display:block;font-size:.8rem;color:var(--mute);margin-bottom:5px" data-i18n="lblName">Есіміңіз (міндетті емес)</label>
+      <input type="text" id="userName" placeholder="Мысалы: Аян">
+    </div>
+    <div>
+      <label for="userNote" style="display:block;font-size:.8rem;color:var(--mute);margin-bottom:5px" data-i18n="lblNote">Қосымша ақпарат (міндетті емес)</label>
+      <textarea id="userNote" rows="2" placeholder="Қарыз мерзімі немесе сұрағыңыз…"></textarea>
+    </div>
+    <p id="cartDocsSummary" style="font-size:.78rem;color:var(--mute);margin:0"></p>
+  </div>
+  <div class="drawer-f">
+    <div class="total-line"><span data-i18n="lblEst">Болжамды сома:</span><strong class="num" id="drawerTotal">0 ₸</strong></div>
+    <small style="color:var(--mute);font-size:.75rem" data-i18n="cartWarn">Нақты сома мен мерзім WhatsApp-та расталады.</small>
+    <a class="btn wa-btn" id="drawerWaLink" href="https://wa.me/77716574345" target="_blank" rel="noopener" data-i18n="sendBundle">Бәрін WhatsApp-қа жіберу</a>
+    <button type="button" class="btn ghost sm" id="clearCartBtn" data-i18n="clearCart">Тізімді тазалау</button>
+  </div>
+</aside>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const $=s=>document.querySelector(s);
-const wa=m=>'https://wa.me/77716574345?text='+encodeURIComponent(m);
-const hi='Сәлеметсіз бе! ';
-const I={
-gavel:'M14 4l6 6M11 7l6 6M15 5l-5 5m9-1l-5 5M11 11l-7 7 2 2 7-7M12 21h9',
-doc:'M6 3h9l4 4v14H6zM9 9h6M9 13h7M9 17h4',
-shield:'M12 3l8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6zM8 12l3 3 5-6',
-bank:'M3 9l9-6 9 6zM5 9v9m5-9v9m4-9v9m5-9v9M3 21h18',
-cycle:'M4 9a8 8 0 0 1 14-3l2 2m0-5v5h-5M20 15a8 8 0 0 1-14 3l-2-2m0 5v-5h5M8 10h8M8 13h8M12 13v4',
-case:'M3 8h18v12H3zM9 8V4h6v4M3 13h18',
-gear:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8l3 3M5 19l3-3m8-8l3-3'};
-const L=(id,icon,t,ru,p,v,d,who,msg,k)=>({id,cat:'legal',icon,t,ru,p,v,d,who,msg:hi+msg,k});
-const S=[
-L('court','gavel','Сотқа өткен аресттер','Судебные аресты','20 000 ₸',20000,'Банк шоттарыңызға, карталарыңызға немесе мүлкіңізге сот орындаушысы арест қойса, жағдайыңызды қарастырып, аресттің себебін анықтауға және оны заң аясында шешу жолдары бойынша құжаттармен жұмыс істеуге көмектесеміз.',['Банк картасы бұғатталған адамдарға','Шотындағы ақшасын пайдалана алмай жүргендерге','Сот орындаушысының шектеуіне тап болғандарға'],'Мен сотқа өткен аресттерді шешу қызметі бойынша хабарласып тұрмын. Банк шоттарымда арест бар. Осы мәселе бойынша көмектесе аласыз ба? Қандай құжаттар қажет?','арест карта шот бұғат'),
-L('notary','doc','Нотариалдық арест','Нотариальный арест','5 000 ₸',5000,'Нотариустың атқарушылық жазбасы негізінде шектеу қойылса, оны заң аясында даулау немесе шешу жолдары мен тәртібін түсіндіреміз. Даулау мерзімі шектеулі болуы мүмкін, сондықтан кешіктірмей хабарласыңыз.',['Атқарушылық жазба туралы хабарлама алғандарға','Нотариус жазбасы бойынша шоты бұғатталғандарға'],'Мен нотариалдық арест қызметі бойынша хабарласып тұрмын. Нотариустың атқарушылық жазбасына байланысты маған шектеу қойылған. Не істеуге болады?','арест карта шот нотариус'),
-L('out','shield','Соттан тыс банкроттық','Внесудебное банкротство','15 000–20 000 ₸',15000,'Бірнеше қарызды өтеуге мүмкіндігіңіз жетпесе, рәсімге қойылатын талаптарды түсіндіріп, жағдайыңызды алдын ала бағалап, қажетті құжаттарды дайындауға көмектесеміз.',['Қарызын ұзақ уақыт төлей алмай жүргендерге','Банкроттық талаптарын білгісі келетіндерге'],'Мен соттан тыс банкроттық қызметіне қызығушылық танытып отырмын. Қызмет бағасы мен рәсімдеу тәртібі туралы толық ақпарат берсеңіз.','банкрот қарыз төлей алмаймын'),
-L('in','bank','Сот арқылы банкроттық','Судебное банкротство','50 000 ₸-ден бастап',50000,'Банкроттықты сот тәртібімен қарастыру қажет болса, құжаттарды дайындауға және рәсімнің кезеңдері бойынша көмектесеміз.',['Соттан тыс рәсім талаптарына сай келмейтіндерге','Сот арқылы банкроттықты қарастырып жүргендерге'],'Мен сот арқылы банкроттық қызметі бойынша хабарласып тұрмын. Жағдайымды қарап, қажетті құжаттар мен рәсім кезеңдерін түсіндіріп бере аласыз ба?','банкрот сот қарыз төлей алмаймын'),
-L('restore','cycle','Төлем қабілеттілігін қалпына келтіру','Восстановление платежеспособности','100+ ₸',null,'Қарызды бірден өтеу қиын болса, төлем қабілеттілігін қалпына келтіру рәсімін қарастыруға болады. Қаржылық жағдайыңызды талдап, заңнамадағы талаптар мен мүмкіндіктерді түсіндіреміз. Прайстағы баға «100+ ₸», нақты сомасын алдын ала нақтылаңыз.',['Тұрақты табысы бар, бірақ қарызын бірден жаба алмайтындарға'],'Мен төлем қабілеттілігін қалпына келтіру қызметі бойынша хабарласып тұрмын. Нақты бағасы мен шарттарын түсіндіріп берсеңіз.','қарыз төлей алмаймын'),
-L('job','case','Жұмыссыздық жәрдемақысы','Пособия безработного','10 000 ₸',10000,'Жұмыссыз ретінде тіркелу және жұмысынан айырылуға байланысты әлеуметтік төлемді алу тәртібі бойынша кеңес беріп, құжаттарды рәсімдеуге көмектесеміз. Төлем алу құқығы әлеуметтік аударымдар мен заң талаптарына байланысты.',['Жұмысынан айырылған адамдарға','Жұмыссыз ретінде тіркелгісі келетіндерге'],'Мен жұмыссыздық жәрдемақысын рәсімдеуге көмек бойынша хабарласып тұрмын. Маған қандай құжаттар қажет?','жәрдемақы жұмыс'),
-L('opt','gear','Оптимизация','Оптимизация','8 000 ₸',8000,'Қаржылық міндеттемелеріңізді талдап, төлем жүктемесін реттеу және қолжетімді заңды шешімдерді қарастыру бойынша көмектесеміз.',['Бірнеше төлемі қатар келіп, жүктемесі ауырлағандарға'],'Мен оптимизация қызметі бойынша хабарласып тұрмын. Төлем жүктемемді реттеуге қандай жолдар бар?','қарыз төлем')];
-'Акредит,1–3,15;Финдом,1–3,15;Кешби,1–3,15;Вивус,1–2,15;Займер,1–4,10;Ел қазына,1–2,15;Монейплюс,1–2,15;Тенгеда,1–2,15;Жимоней,1–2,15;Быстрый займ,1–2,15;Тенго Коке,1–2,13;Турбомоней,1–2,15;Quick Money,2–3,13;Максмоней,2–4,20;Деньги маркет,8–10,12;Кредит плюс,2–4,20;Финскредит,2–4,20;Займби,2–4,20;365 МФО,2–3,20;Тенгебай,6–8,12;Селфи кредит,3–5,18;Уан кредит,2–3,20;Неокредит,3–5,18;Экспресс займ,10–15,15;Қарыззайм,6–8,12;Тачзайм,6–8,12;Комекфинанс,1–2,15;Мегакредит,6–8,12;Каз труст,8–10,12;Квику,8–10,13;Би кредит,1–2,20;Экомоней,1–3,20;Эксперт плюс,,10;Монейман,3–5,13;Кенго,3–5,13;Дом кредитов,2–3,12'
-.split(';').forEach((r,i)=>{
-const[n,d,c]=r.split(',');
-S.push({id:'m'+i,cat:'mfo',n:i+1,t:n,ru:'Графикке қою',p:c+' 000 ₸'+(d?'':'-ден'),v:c*1000,term:d?d+' күн':'Мерзімі нақтыланады',
-d:`Егер ${n} ұйымында өтелмеген қарызыңыз болса және оны бірден төлеу қиын болса, төлем кестесін жасау немесе қарызды қайта құрылымдау мүмкіндігін қарастыруға көмектесеміз. Кестені бекіту туралы шешімді ұйым қабылдайды.`,
-who:[`${n} алдындағы қарызын бөліп төлегісі келетіндерге`,'Төлем мерзімі өтіп кеткендерге'],
-msg:`${hi}Мен ${n} ұйымындағы қарызымды графикке қою қызметі бойынша хабарласып тұрмын. Қызметті қалай рәсімдей аламын?`,
-k:'график мқұ мфо коллектор қарыз бөліп'+(n==='Экомоней'?' экономей':'')})});
+const PHONE = '77716574345';
+const PHONE_FMT = '+7 771 657 4345';
+const wa = m => `https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 
-const link=s=>`<a class="btn" href="${wa(s.msg)}" target="_blank" rel="noopener">WhatsApp арқылы өтініш беру</a>`;
-const th='<div class="row th"><span>№</span><span>МФО атауы</span><span>Графикке шығу мерзімі</span><span>Бағасы</span><span>Өтініш</span></div>';
-const row=s=>`<div class="row"><span>${s.n}</span><b>${s.t}</b><small class="term">${s.term}</small><span class="price">${s.p}</span><div class="acts"><button class="btn ghost" data-id="${s.id}">Толық</button>${link(s)}</div></div>`;
-const card=(s,i)=>s.cat==='mfo'?row(s):`<article class="card" style="animation-delay:${Math.min(i,8)*60}ms">
-<div class="ico">${s.icon?`<svg viewBox="0 0 24 24"><path d="${I[s.icon]}"/></svg>`:s.n}</div>
-<h3>${s.t}</h3><small>${s.ru}</small>
-<div class="meta"><span class="price">${s.p}</span>${s.term?`<small>${s.term}</small>`:''}${s.v===null?'<small>нақтылау қажет</small>':''}</div>
-<button class="btn ghost" data-id="${s.id}">Толық ақпарат</button>${link(s)}</article>`;
+const ICONS = {
+  gavel:'M14 4l6 6M11 7l6 6M15 5l-5 5m9-1l-5 5M11 11l-7 7 2 2 7-7M12 21h9',
+  doc:'M6 3h9l4 4v14H6zM9 9h6M9 13h7M9 17h4',
+  shield:'M12 3l8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6zM8 12l3 3 5-6',
+  bank:'M3 9l9-6 9 6zM5 9v9m5-9v9m4-9v9m5-9v9M3 21h18',
+  cycle:'M4 9a8 8 0 0 1 14-3l2 2m0-5v5h-5M20 15a8 8 0 0 1-14 3l-2-2m0 5v-5h5M8 10h8M8 13h8M12 13v4',
+  case:'M3 8h18v12H3zM9 8V4h6v4M3 13h18',
+  gear:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8l3 3M5 19l3-3m8-8l3-3'
+};
 
-let pick=null;
-function render(){
-const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value,o=+$('#sort').value;
-const list=S.filter(s=>(c==='all'||s.cat===c)&&(!pick||pick.includes(s.id))&&`${s.t} ${s.ru} ${s.k}`.toLowerCase().includes(q));
-if(o)list.sort((a,b)=>a.v===null?1:b.v===null?-1:(a.v-b.v)*o);
-['legal','mfo'].forEach(g=>{const x=list.filter(s=>s.cat===g);$('#'+g).hidden=!x.length;$(`#${g} .grid`).innerHTML=(g==='mfo'?th:'')+x.map(card).join('')});
-$('#count').innerHTML=list.length?`Көрсетілген қызмет саны: ${list.length} / ${S.length}`:'Ештеңе табылмады. Басқа сөзбен іздеп көріңіз.';
-if(list.length<S.length)$('#count').innerHTML+=' <button class="btn ghost" id="reset">Барлығын көрсету</button>';
+const I18N = {
+  kk:{
+    brandSub:'Қаржылық және заңгерлік көмек',
+    navHome:'Басты бет',navFinder:'Шешім таңдау',navCatalog:'Қызметтер',navMfo:'Графикке қою',navAbout:'Біз туралы',navFaq:'Сұрақтар',navContact:'Байланыс',navCta:'Кеңес алу',
+    heroBadge:'Заң аясындағы қаржылық және құқықтық қолдау',
+    heroTitle:'Сіздің мәселеңізге <span class="gold-txt">тиімді шешім!</span>',
+    heroLead:'ARAI — арестті шешу, банкроттық, 36 МҚҰ / коллекторлық агенттік қарызын графикке қою және жәрдемақы рәсімдеу бойынша кеңес пен құжаттарға көмек.',
+    heroBtn1:'30 секундта шешім табу',heroBtn2:'Барлық 43 қызмет',heroBtn3:'WhatsApp-қа жазу',
+    meta1:'Бағалар мен мерзімдер ашық көрсетілген',meta2:'SMS-код пен құпия сөз сұралмайды',
+    fc1:'күннен бастап',fc2:'дайын WhatsApp өтініші',fc3:'графикке қою',
+    st1:'Прайстағы барлық қызмет түрі',st2:'МҚҰ / КА бойынша графикке қою',st3:'Заңгерлік және қаржылық қызмет',st4:'Минималды қызмет құнынан бастап',
+    wizEyebrow:'Интерактивті көмекші',wizTitle:'Қай қызмет сізге сай келетінін 30 секундта біліңіз',wizSub:'Жағдайыңызды таңдаңыз — біз сәйкес қызметтерді, бағасы мен мерзімін бірден шығарып береміз.',
+    catEyebrow:'Толық каталог',catTitle:'Барлық қызметтер мен прайс-лист',catSub:'Бірнеше қызметті «+ Өтінішке» батырмасымен жинап, WhatsApp-қа бір-ақ хабарламамен жіберуге болады.',
+    searchPh:'Іздеу: арест, банкрот, Займер, zaymer, Кешби…',
+    optAll:'Барлық санат (43)',optLegal:'Заңгерлік және қаржылық (7)',optMfo:'МҚҰ / КА графикке қою (36)',
+    sortDef:'Прайс реті бойынша',sortAsc:'Алдымен арзаны',sortDesc:'Алдымен қымбаты',sortFast:'Алдымен жылдамы',
+    fAll:'Барлығы',fFast:'⚡ Жылдам (1–2 күн)',fMid:'⏱ 2–5 күн',fSlow:'📅 6+ күн',fBudget:'💰 13 000 ₸ дейін',fCart:'✓ Таңдалғандар',
+    resetFilters:'Сүзгіні тазалау',legalHead:'Заңгерлік және қаржылық көмек',mfoHead:'МҚҰ / Коллекторлық агенттіктерге графикке қою',
+    catalogNote:'Шарттар мен мерзімдер алдын ала нақтыланады. Қызмет нәтижесіне кепілдік берілмейді.',
+    stepEyebrow:'Жұмыс барысы',stepTitle:'Жұмыс қалай жүреді',
+    s1t:'Қызметті таңдау',s1d:'Каталогтан немесе диагностика арқылы қажетті қызметтерді тауып, сипаттамасын оқисыз.',
+    s2t:'Бір өтінішпен жіберу',s2d:'Бір немесе бірнеше қызметті таңдап, дайын хабарламаны WhatsApp арқылы жібересіз.',
+    s3t:'Жағдайды талдау',s3d:'Қажетті құжаттар тізімі, нақты баға мен мерзім алдын ала келісіледі.',
+    s4t:'Құжаттармен жұмыс',s4d:'Келісілген қызмет бойынша заң аясында кеңес пен құжаттық сүйемелдеу көрсетіледі.',
+    aboutEye:'Біз туралы',aboutTitle:'ARAI — қаржылық қиындықта сенімді қолдау',
+    aboutP1:'Біз қаржылық қиындыққа тап болған адамдарға жағдайын анық түсінуге және заң аясындағы қолжетімді жолдарды қарастыруға көмектесеміз.',
+    aboutP2:'Жылдам қызмет, жеке кеңес және құжаттар бойынша көмек. Сенің құқықтарың — біздің қолдауымыз!',
+    chkTitle:'Өтініш алдындағы чек-лист (WhatsApp-қа автоматты қосылады):',
+    safeEye:'Ашықтық және қауіпсіздік',safeTitle:'Маңызды ескертулер',
+    sf1t:'Құпия сөздерді жібермеңіз',sf1d:'SMS-кодтар мен банк/eGov құпия сөздерін ешкімге жібермеуді сұраймыз.',
+    sf2t:'Кепілдік туралы ашық ақпарат',sf2d:'Арест, банкроттық немесе төлем кестесі туралы шешімді уәкілетті орган/ұйым қабылдайды.',
+    sf3t:'eGov және enbek.kz',sf3d:'Мемлекеттік өтініштерді өзіңіз де бере аласыз. Баға — біздің кеңес пен құжатқа көмегіміз үшін.',
+    faqTitle:'Жиі қойылатын сұрақтар',
+    conEye:'Байланыс',conTitle:'Сұрақтарыңыз болса — хабарласыңыз!',conSub:'Жағдайыңызды WhatsApp-та сипаттаңыз немесе телефон арқылы тікелей хабарласыңыз.',
+    btnCall:'Қоңырау шалу',btnCopy:'Нөмірді көшіру',footNote:'Ақпараттық сипатта. Шарттар алдын ала нақтыланады.',
+    dockReview:'Қарау',cartTitle:'Менің өтінішім',lblName:'Есіміңіз (міндетті емес)',lblNote:'Қосымша ақпарат (міндетті емес)',
+    lblEst:'Болжамды сома:',cartWarn:'Нақты сома мен мерзім WhatsApp-та расталады.',sendBundle:'Бәрін WhatsApp-қа жіберу',clearCart:'Тізімді тазалау',
+    addBtn:'+ Өтінішке',addedBtn:'✓ Таңдалды',moreBtn:'Толық ақпарат',waSingle:'WhatsApp өтініші',
+    copied:'Нөмір көшірілді: +7 771 657 4345',emptySearch:'Ештеңе табылмады. Басқа сөзбен іздеп көріңіз.',
+    emptyCart:'Әзірге қызмет таңдалмады. Каталогтан «+ Өтінішке» басып қосыңыз.',
+    thNum:'№',thName:'МҚҰ / КА атауы',thTerm:'Мерзімі',thPrice:'Бағасы',thAct:'Әрекет',
+    back:'← Артқа',restart:'Қайта бастау',toCatalog:'Каталогтан көру',
+    mfoSub:'Графикке қою',termAsk:'Мерзімі нақтыланады',days:'күн',priceAsk:'нақтылау қажет',
+    whoTitle:'Кімдерге арналған:',priceLbl:'Қызмет бағасы:',termLbl:'Мерзімі:',
+    disclaimer:'Нәтижеге кепілдік берілмейді. Шарттар алдын ала нақтыланады.',
+    shown:(a,b)=>`Көрсетілді: ${a} / ${b} қызмет`,
+    itemsWord:n=>`Таңдалды: ${n} қызмет`,
+    fromSuffix:'бастап',plusAsk:'+ нақтыланады',
+    hi:'Сәлеметсіз бе! ',
+    generalMsg:'Сәлеметсіз бе! ARAI сайты арқылы хабарласып тұрмын. Қызметтеріңіз бойынша кеңес алғым келеді.',
+    bundleIntro:'Сәлеметсіз бе! ARAI сайты арқылы мына қызметтер бойынша өтініш жіберіп отырмын:',
+    docsReadyPrefix:'Дайын құжаттарым: ',
+    namePh:'Мысалы: Аян',notePh:'Қарыз мерзімі немесе сұрағыңыз…',
+    nameLbl:'Аты: ',noteLbl:'Түсініктеме: ',estLbl:'Болжамды сома: '
+  },
+  ru:{
+    brandSub:'Финансовая и юридическая помощь',
+    navHome:'Главная',navFinder:'Подбор решения',navCatalog:'Услуги',navMfo:'График МФО',navAbout:'О нас',navFaq:'Вопросы',navContact:'Контакты',navCta:'Консультация',
+    heroBadge:'Финансовая и правовая поддержка в рамках закона',
+    heroTitle:'Эффективное решение <span class="gold-txt">вашего вопроса!</span>',
+    heroLead:'ARAI — помощь со снятием арестов, банкротством, постановкой на график в 36 МФО / КА и оформлением пособия по безработице.',
+    heroBtn1:'Подобрать за 30 секунд',heroBtn2:'Все 43 услуги',heroBtn3:'Написать в WhatsApp',
+    meta1:'Цены и сроки указаны открыто',meta2:'Не запрашиваем SMS-коды и пароли',
+    fc1:'дней от',fc2:'готовая заявка в WhatsApp',fc3:'на график',
+    st1:'Всего услуг в прайс-листе',st2:'МФО / КА — постановка на график',st3:'Юридических и финансовых услуг',st4:'Минимальная стоимость услуги',
+    wizEyebrow:'Интерактивный помощник',wizTitle:'Узнайте подходящую услугу за 30 секунд',wizSub:'Выберите вашу ситуацию — покажем подходящие решения, стоимость и сроки.',
+    catEyebrow:'Полный каталог',catTitle:'Все услуги и прайс-лист',catSub:'Соберите несколько услуг кнопкой «+ В заявку» и отправьте одним сообщением в WhatsApp.',
+    searchPh:'Поиск: арест, банкротство, Займер, zaymer, Кешби…',
+    optAll:'Все категории (43)',optLegal:'Юридические и финансовые (7)',optMfo:'График МФО / КА (36)',
+    sortDef:'По порядку прайса',sortAsc:'Сначала дешевле',sortDesc:'Сначала дороже',sortFast:'Сначала быстрее',
+    fAll:'Все',fFast:'⚡ Быстро (1–2 дн.)',fMid:'⏱ 2–5 дней',fSlow:'📅 6+ дней',fBudget:'💰 До 13 000 ₸',fCart:'✓ Выбранные',
+    resetFilters:'Сбросить фильтры',legalHead:'Юридическая и финансовая помощь',mfoHead:'Постановка на график МФО / Коллекторские агентства',
+    catalogNote:'Условия и сроки уточняются заранее. Гарантия результата не предоставляется.',
+    stepEyebrow:'Как мы работаем',stepTitle:'Этапы работы',
+    s1t:'Выбор услуги',s1d:'Находите нужные услуги в каталоге или через интерактивный подбор.',
+    s2t:'Одна заявка',s2d:'Отмечаете одну или несколько позиций и отправляете готовое сообщение в WhatsApp.',
+    s3t:'Разбор ситуации',s3d:'Заранее согласовываем список документов, точную стоимость и сроки.',
+    s4t:'Работа с документами',s4d:'Сопровождаем по выбранной услуге строго в рамках закона.',
+    aboutEye:'О нас',aboutTitle:'ARAI — надёжная поддержка в сложной ситуации',
+    aboutP1:'Помогаем людям с финансовыми трудностями разобраться в ситуации и рассмотреть законные пути решения.',
+    aboutP2:'Быстрый сервис, персональная консультация и помощь с документами. Ваши права — наша поддержка!',
+    chkTitle:'Чек-лист документов (автоматически добавится в WhatsApp):',
+    safeEye:'Прозрачность и безопасность',safeTitle:'Важные предупреждения',
+    sf1t:'Не отправляйте пароли',sf1d:'Никому не передавайте SMS-коды и пароли от банков или eGov.',
+    sf2t:'Честно о результате',sf2d:'Решение об аресте, банкротстве или графике принимает уполномоченный орган или организация.',
+    sf3t:'eGov и enbek.kz',sf3d:'Госуслуги можно подать самостоятельно. Цена — за нашу консультацию и помощь с документами.',
+    faqTitle:'Частые вопросы',
+    conEye:'Контакты',conTitle:'Есть вопросы — свяжитесь с нами!',conSub:'Опишите ситуацию в WhatsApp или позвоните напрямую.',
+    btnCall:'Позвонить',btnCopy:'Скопировать номер',footNote:'Информация носит справочный характер. Условия уточняются заранее.',
+    dockReview:'Открыть',cartTitle:'Моя заявка',lblName:'Ваше имя (необязательно)',lblNote:'Комментарий (необязательно)',
+    lblEst:'Примерная сумма:',cartWarn:'Итоговая сумма и сроки подтверждаются в WhatsApp.',sendBundle:'Отправить всё в WhatsApp',clearCart:'Очистить список',
+    addBtn:'+ В заявку',addedBtn:'✓ В заявке',moreBtn:'Подробнее',waSingle:'Заявка в WhatsApp',
+    copied:'Номер скопирован: +7 771 657 4345',emptySearch:'Ничего не найдено. Попробуйте другой запрос.',
+    emptyCart:'Услуги пока не выбраны. Нажмите «+ В заявку» на нужных позициях.',
+    thNum:'№',thName:'Название МФО / КА',thTerm:'Срок',thPrice:'Цена',thAct:'Действие',
+    back:'← Назад',restart:'Начать заново',toCatalog:'Открыть в каталоге',
+    mfoSub:'Постановка на график',termAsk:'Срок уточняется',days:'дн.',priceAsk:'требует уточнения',
+    whoTitle:'Кому подходит:',priceLbl:'Стоимость услуги:',termLbl:'Срок:',
+    disclaimer:'Гарантия результата не предоставляется. Условия уточняются заранее.',
+    shown:(a,b)=>`Показано: ${a} / ${b} услуг`,
+    itemsWord:n=>`Выбрано: ${n} поз.`,
+    fromSuffix:'от',plusAsk:'+ уточняется',
+    hi:'Здравствуйте! ',
+    generalMsg:'Здравствуйте! Пишу с сайта ARAI. Хочу получить консультацию по вашим услугам.',
+    bundleIntro:'Здравствуйте! Хочу оставить заявку через сайт ARAI на следующие услуги:',
+    docsReadyPrefix:'Готовые документы: ',
+    namePh:'Например: Аян',notePh:'Срок просрочки или ваш вопрос…',
+    nameLbl:'Имя: ',noteLbl:'Комментарий: ',estLbl:'Примерная сумма: '
+  }
+};
+
+const DOC_CHECKS = [
+  {id:'idcard', kk:'Жеке куәлік (көшірме / сурет)', ru:'Удостоверение личности'},
+  {id:'contract', kk:'Қарыз шарты немесе МҚҰ атауы', ru:'Договор займа или название МФО'},
+  {id:'arrest', kk:'Арест / атқарушылық жазба туралы хабарлама', ru:'Уведомление об аресте / исполнительной надписи'},
+  {id:'work', kk:'Жұмыс орнынан бұйрық / еңбек өтілі дерегі', ru:'Приказ об увольнении / данные о стаже'}
+];
+
+const FAQ_DATA = [
+  {
+    q:{kk:'Өтінішті қалай беремін?',ru:'Как оставить заявку?'},
+    a:{kk:'Бір қызметке бірден «WhatsApp өтініші» батырмасын басуға болады. Немесе бірнеше қызметті «+ Өтінішке» арқылы жинап, бәрін бір хабарламамен жібересіз.',ru:'Нажмите «Заявка в WhatsApp» на нужной услуге или соберите несколько позиций кнопкой «+ В заявку» и отправьте всё одним сообщением.'}
+  },
+  {
+    q:{kk:'Арест міндетті түрде алына ма?',ru:'Арест точно снимут?'},
+    a:{kk:'Кепілдік берілмейді. Нәтиже аресттің негізіне, құжаттарға және уәкілетті тұлғалардың шешіміне байланысты.',ru:'Гарантия не предоставляется. Итог зависит от основания ареста, документов и решения уполномоченных лиц.'}
+  },
+  {
+    q:{kk:'Банкроттық немесе төлем кестесі міндетті түрде бекітіле ме?',ru:'Одобрят ли банкротство или график обязательно?'},
+    a:{kk:'Жоқ. Банкроттық заң талаптарына сай қаралады, ал төлем кестесі туралы шешімді тиісті ұйым қабылдайды.',ru:'Нет. Банкротство рассматривается по требованиям закона, а решение о графике платежей принимает сама организация.'}
+  },
+  {
+    q:{kk:'Қандай құжаттар қажет?',ru:'Какие документы понадобятся?'},
+    a:{kk:'Қызметке байланысты. Әдетте жеке куәлік, қарыз шарты немесе арест туралы хабарлама сұралуы мүмкін. Нақты тізім WhatsApp арқылы айтылады. Құпия сөздер мен SMS кодтарын ешкімге жібермеңіз.',ru:'Зависит от услуги. Обычно нужны удостоверение личности, договор займа или уведомление об аресте. Точный список уточняется в WhatsApp. Никому не отправляйте пароли и SMS-коды.'}
+  },
+  {
+    q:{kk:'Мемлекеттік өтініштерді өзім бере аламын ба?',ru:'Могу ли я подать госуслуги самостоятельно?'},
+    a:{kk:'Иә. eGov және enbek.kz арқылы өтініштерді өзіңіз де бере аласыз. Сайттағы баға — біздің кеңес пен құжаттар бойынша көмегіміз үшін.',ru:'Да. Через eGov и enbek.kz заявления можно подать самостоятельно. Цена на сайте указана за нашу консультацию и помощь с документами.'}
+  }
+];
+
+/* EXACT 7 LEGAL + 36 MFO SERVICES FROM ORIGINAL PRICE LIST */
+const LEGAL_DATA = [
+  {id:'court',icon:'gavel',t:'Сотқа өткен аресттер',ru:'Судебные аресты',p:'20 000 ₸',v:20000,approx:false,
+    d:{kk:'Банк шоттарыңызға, карталарыңызға немесе мүлкіңізге сот орындаушысы арест қойса, жағдайыңызды қарастырып, аресттің себебін анықтауға және оны заң аясында шешу жолдары бойынша құжаттармен жұмыс істеуге көмектесеміз.',ru:'Если судебный исполнитель наложил арест на счета, карты или имущество — поможем разобраться в основании ареста и подготовить документы для законного решения.'},
+    who:{kk:['Банк картасы бұғатталған адамдарға','Шотындағы ақшасын пайдалана алмай жүргендерге','Сот орындаушысының шектеуіне тап болғандарға'],ru:['При блокировке банковских карт','Если нет доступа к средствам на счёте','При ограничениях от ЧСИ']},
+    msg:'Мен сотқа өткен аресттерді шешу қызметі бойынша хабарласып тұрмын. Банк шоттарымда арест бар. Осы мәселе бойынша көмектесе аласыз ба? Қандай құжаттар қажет?',
+    k:'арест карта шот бұғат чси суд судебный'},
+  {id:'notary',icon:'doc',t:'Нотариалдық арест',ru:'Нотариальный арест',p:'5 000 ₸',v:5000,approx:false,
+    d:{kk:'Нотариустың атқарушылық жазбасы негізінде шектеу қойылса, оны заң аясында даулау немесе шешу жолдары мен тәртібін түсіндіреміз. Даулау мерзімі шектеулі болуы мүмкін, сондықтан кешіктірмей хабарласыңыз.',ru:'Разъясним порядок оспаривания или снятия ограничений по исполнительной надписи нотариуса. Срок оспаривания может быть ограничен.'},
+    who:{kk:['Атқарушылық жазба туралы хабарлама алғандарға','Нотариус жазбасы бойынша шоты бұғатталғандарға'],ru:['При получении уведомления об исполнительной надписи','Если счёт заблокирован по надписи нотариуса']},
+    msg:'Мен нотариалдық арест қызметі бойынша хабарласып тұрмын. Нотариустың атқарушылық жазбасына байланысты маған шектеу қойылған. Не істеуге болады?',
+    k:'арест карта шот нотариус надпись жазба'},
+  {id:'out',icon:'shield',t:'Соттан тыс банкроттық',ru:'Внесудебное банкротство',p:'15 000–20 000 ₸',v:15000,approx:true,
+    d:{kk:'Бірнеше қарызды өтеуге мүмкіндігіңіз жетпесе, рәсімге қойылатын талаптарды түсіндіріп, жағдайыңызды алдын ала бағалап, қажетті құжаттарды дайындауға көмектесеміз.',ru:'Разъясним требования к внесудебному банкротству, предварительно оценим ситуацию и поможем с подготовкой пакета документов.'},
+    who:{kk:['Қарызын ұзақ уақыт төлей алмай жүргендерге','Банкроттық талаптарын білгісі келетіндерге'],ru:['Тем, кто долго не может выплачивать долги','Тем, кто хочет проверить соответствие требованиям']},
+    msg:'Мен соттан тыс банкроттық қызметіне қызығушылық танытып отырмын. Қызмет бағасы мен рәсімдеу тәртібі туралы толық ақпарат берсеңіз.',
+    k:'банкрот қарыз төлей алмаймын внесудебное банкротство'},
+  {id:'in',icon:'bank',t:'Сот арқылы банкроттық',ru:'Судебное банкротство',p:'50 000 ₸-ден бастап',v:50000,approx:true,
+    d:{kk:'Банкроттықты сот тәртібімен қарастыру қажет болса, құжаттарды дайындауға және рәсімнің кезеңдері бойынша көмектесеміз.',ru:'Помощь в подготовке документов и разъяснении этапов процедуры судебного банкротства.'},
+    who:{kk:['Соттан тыс рәсім талаптарына сай келмейтіндерге','Сот арқылы банкроттықты қарастырып жүргендерге'],ru:['Если не подходите под внесудебную процедуру','Тем, кто рассматривает судебное банкротство']},
+    msg:'Мен сот арқылы банкроттық қызметі бойынша хабарласып тұрмын. Жағдайымды қарап, қажетті құжаттар мен рәсім кезеңдерін түсіндіріп бере аласыз ба?',
+    k:'банкрот сот қарыз төлей алмаймын судебное'},
+  {id:'restore',icon:'cycle',t:'Төлем қабілеттілігін қалпына келтіру',ru:'Восстановление платежеспособности',p:'100+ ₸',v:null,approx:true,
+    d:{kk:'Қарызды бірден өтеу қиын болса, төлем қабілеттілігін қалпына келтіру рәсімін қарастыруға болады. Қаржылық жағдайыңызды талдап, заңнамадағы талаптар мен мүмкіндіктерді түсіндіреміз. Прайстағы баға «100+ ₸», нақты сомасын алдын ала нақтылаңыз.',ru:'Разбор финансовой ситуации и требований закона для процедуры восстановления платежеспособности. Цена в прайсе «100+ ₸» — точная сумма уточняется.'},
+    who:{kk:['Тұрақты табысы бар, бірақ қарызын бірден жаба алмайтындарға'],ru:['При наличии стабильного дохода, но невозможности закрыть долг сразу']},
+    msg:'Мен төлем қабілеттілігін қалпына келтіру қызметі бойынша хабарласып тұрмын. Нақты бағасы мен шарттарын түсіндіріп берсеңіз.',
+    k:'қарыз төлей алмаймын платежеспособность қалпына келтіру'},
+  {id:'job',icon:'case',t:'Жұмыссыздық жәрдемақысы',ru:'Пособия безработного',p:'10 000 ₸',v:10000,approx:false,
+    d:{kk:'Жұмыссыз ретінде тіркелу және жұмысынан айырылуға байланысты әлеуметтік төлемді алу тәртібі бойынша кеңес беріп, құжаттарды рәсімдеуге көмектесеміз. Төлем алу құқығы әлеуметтік аударымдар мен заң талаптарына байланысты.',ru:'Консультация по регистрации безработным и оформлению социальной выплаты по потере работы. Право на выплату зависит от соцотчислений.'},
+    who:{kk:['Жұмысынан айырылған адамдарға','Жұмыссыз ретінде тіркелгісі келетіндерге'],ru:['Тем, кто потерял работу','Тем, кто хочет встать на учёт как безработный']},
+    msg:'Мен жұмыссыздық жәрдемақысын рәсімдеуге көмек бойынша хабарласып тұрмын. Маған қандай құжаттар қажет?',
+    k:'жәрдемақы жұмыс пособие безработный enbek'},
+  {id:'opt',icon:'gear',t:'Оптимизация',ru:'Оптимизация',p:'8 000 ₸',v:8000,approx:false,
+    d:{kk:'Қаржылық міндеттемелеріңізді талдап, төлем жүктемесін реттеу және қолжетімді заңды шешімдерді қарастыру бойынша көмектесеміз.',ru:'Анализ финансовых обязательств и поиск законных способов снизить или упорядочить платёжную нагрузку.'},
+    who:{kk:['Бірнеше төлемі қатар келіп, жүктемесі ауырлағандарға'],ru:['Когда несколько платежей накладываются друг на друга']},
+    msg:'Мен оптимизация қызметі бойынша хабарласып тұрмын. Төлем жүктемемді реттеуге қандай жолдар бар?',
+    k:'қарыз төлем оптимизация нагрузка'}
+];
+
+const MFO_RAW = 'Акредит,1–3,15,acredit akredit;Финдом,1–3,15,findom;Кешби,1–3,15,cashbee keshbi;Вивус,1–2,15,vivus;Займер,1–4,10,zaymer zaimer зеймер;Ел қазына,1–2,15,el qazyna kazyna;Монейплюс,1–2,15,moneyplus;Тенгеда,1–2,15,tengeda;Жимоней,1–2,15,gmoney jimoney;Быстрый займ,1–2,15,bystry zaym;Тенго Коке,1–2,13,tengo koke;Турбомоней,1–2,15,turbomoney;Quick Money,2–3,13,квик мани quickmoney;Максмоней,2–4,20,maxmoney;Деньги маркет,8–10,12,dengi market;Кредит плюс,2–4,20,creditplus credit plus;Финскредит,2–4,20,finscredit;Займби,2–4,20,zaymbee;365 МФО,2–3,20,365mfo;Тенгебай,6–8,12,tengeбай tengebai;Селфи кредит,3–5,18,selfie credit;Уан кредит,2–3,20,onecredit one credit;Неокредит,3–5,18,neocredit;Экспресс займ,10–15,15,express zaym;Қарыззайм,6–8,12,qaryz zaym karyz;Тачзайм,6–8,12,touchzaim;Комекфинанс,1–2,15,komekfinance;Мегакредит,6–8,12,megacredit;Каз труст,8–10,12,kaztrust kaz trust;Квику,8–10,13,kviku;Би кредит,1–2,20,becredit bi credit;Экомоней,1–3,20,ecomoney экономей;Эксперт плюс,,10,expert plus;Монейман,3–5,13,moneyman;Кенго,3–5,13,kengo;Дом кредитов,2–3,12,dom kreditov';
+
+const SERVICES = [
+  ...LEGAL_DATA.map(x => ({...x, cat:'legal', minD:0, maxD:0, term:''})),
+  ...MFO_RAW.split(';').map((row,i) => {
+    const [n,d,c,alias] = row.split(',');
+    const minD = d ? parseInt(d,10) : 99;
+    const maxD = d ? parseInt(d.split('–')[1] || d, 10) : 99;
+    return {
+      id:'m'+i, cat:'mfo', n:i+1, t:n, ru:'Графикке қою',
+      p:`${c} 000 ₸${d ? '' : '-ден'}`, v:Number(c)*1000, approx:!d,
+      termRaw:d, minD, maxD,
+      d:{
+        kk:`Егер ${n} ұйымында өтелмеген қарызыңыз болса және оны бірден төлеу қиын болса, төлем кестесін жасау немесе қарызды қайта құрылымдау мүмкіндігін қарастыруға көмектесеміз. Кестені бекіту туралы шешімді ұйым қабылдайды.`,
+        ru:`Если у вас есть задолженность в ${n} и сложно оплатить её целиком, поможем рассмотреть оформление графика платежей или реструктуризацию. Окончательное решение принимает организация.`
+      },
+      who:{
+        kk:[`${n} алдындағы қарызын бөліп төлегісі келетіндерге`,'Төлем мерзімі өтіп кеткендерге'],
+        ru:[`Для тех, кто хочет погашать долг в ${n} частями`,'При наличии просрочки платежа']
+      },
+      msg:`Мен ${n} ұйымындағы қарызымды графикке қою қызметі бойынша хабарласып тұрмын. Қызметті қалай рәсімдей аламын?`,
+      k:`график мқұ мфо коллектор қарыз бөліп рассрочка ${alias || ''}`
+    };
+  })
+];
+
+/* STATE */
+const safeGet = (k,f) => {try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}};
+const safeSet = (k,v) => {try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+let state = {
+  lang: safeGet('arai_lang','kk'),
+  theme: safeGet('arai_theme','dark'),
+  view: safeGet('arai_view','grid'),
+  cart: safeGet('arai_cart',[]),
+  docs: safeGet('arai_docs',[]),
+  filterChip: 'all',
+  pickIds: null,
+  wizStep: 0,
+  wizChoice: null
+};
+
+const T = k => I18N[state.lang][k] ?? k;
+const termLabel = s => s.cat !== 'mfo' ? '' : (s.termRaw ? `${s.termRaw} ${T('days')}` : T('termAsk'));
+const speedClass = s => !s.termRaw ? 'ask' : (s.termRaw === '1–2' ? 'fast' : (s.minD >= 6 ? 'slow' : 'mid'));
+const fmtPrice = n => n.toLocaleString('ru-RU') + ' ₸';
+
+function singleWaMsg(s){
+  if(state.lang === 'kk') return T('hi') + s.msg;
+  if(s.cat === 'mfo') return `${T('hi')}Хочу уточнить постановку на график по организации ${s.t}. Как можно оформить услугу?`;
+  return `${T('hi')}Интересует услуга «${s.ru}». Подскажите, пожалуйста, какие документы нужны и как начать?`;
 }
-const clear=()=>{pick=null;$('#q').value='';$('#cat').value='all'};
-$('#q').oninput=$('#cat').onchange=()=>{pick=null;render()};
-$('#sort').onchange=render;
 
-const P=[['Банк картама немесе шотыма арест қойылды',['court','notary']],
-['МҚҰ қарызын төлеуге мүмкіндігім жоқ',['out','in','restore','opt']],
-['Қарызымды бөліп төлеу графигіне қойғым келеді','mfo'],
-['Банкроттық рәсімі туралы білгім келеді',['out','in']],
-['Жұмыссыздық жәрдемақысын рәсімдегім келеді',['job']]];
-$('#problems').innerHTML=P.map((p,i)=>`<button data-p="${i}"><span>${p[0]}</span><span aria-hidden="true">›</span></button>`).join('');
+function buildBundleMsg(){
+  const items = state.cart.map(id => SERVICES.find(s => s.id === id)).filter(Boolean);
+  if(!items.length) return T('generalMsg');
+  let lines = [T('bundleIntro'), ''];
+  items.forEach((s,i) => {
+    const label = s.cat === 'mfo' ? `${s.t} (${T('mfoSub')})` : (state.lang==='kk' ? s.t : s.ru);
+    lines.push(`${i+1}. ${label} — ${s.p}`);
+  });
+  const tot = calcTotal(items);
+  lines.push('', `${T('estLbl')}${tot.text}`);
+  if(state.docs.length){
+    const docNames = state.docs.map(id => DOC_CHECKS.find(d => d.id===id)?.[state.lang]).filter(Boolean);
+    if(docNames.length) lines.push(`${T('docsReadyPrefix')}${docNames.join(', ')}`);
+  }
+  const name = $('#userName').value.trim();
+  const note = $('#userNote').value.trim();
+  if(name) lines.push(`${T('nameLbl')}${name}`);
+  if(note) lines.push(`${T('noteLbl')}${note}`);
+  return lines.join('\n');
+}
 
-document.addEventListener('click',e=>{
-const b=e.target.closest('button,a,dialog');
-if(e.target.closest('nav a'))$('#nav').classList.remove('open');
-if(!b)return;
-if(b.id==='menu')$('#nav').classList.toggle('open');
-if(b.id==='reset'){clear();render()}
-if(b.dataset.p){clear();const v=P[b.dataset.p][1];if(v==='mfo')$('#cat').value='mfo';else pick=v;render();$('#catalog').scrollIntoView()}
-if(b.matches('a[href^="#legal"],a[href^="#mfo"],a[href="#catalog"]')){clear();render()}
-if(b.dataset.id){const s=S.find(x=>x.id===b.dataset.id);
-$('#dlg').innerHTML=`<button class="x" aria-label="Жабу">×</button><h3 id="dt">${s.t}${s.cat==='mfo'?' — графикке қою':''}</h3><p>${s.d}</p><b>Кімдерге арналған:</b><ul>${s.who.map(w=>`<li>${w}</li>`).join('')}</ul><p>Қызмет бағасы: <span class="price">${s.p}</span></p>${s.term?`<p>Мерзімі: ${s.term}</p>`:''}<p><small>Нәтижеге кепілдік берілмейді. Шарттар алдын ала нақтыланады.</small></p>${link(s)}`;
-$('#dlg').showModal()}
-if(b.matches('.x')||e.target===$('#dlg'))$('#dlg').close();
+function calcTotal(items){
+  let sum = 0, hasApprox = false, hasUnknown = false;
+  items.forEach(s => {
+    if(s.v === null) hasUnknown = true;
+    else sum += s.v;
+    if(s.approx) hasApprox = true;
+  });
+  let text = fmtPrice(sum);
+  if(hasApprox && sum > 0) text = `~${text} ${T('fromSuffix')}`;
+  if(hasUnknown && sum > 0) text += ` (${T('plusAsk')})`;
+  else if(hasUnknown) text = T('priceAsk');
+  return {sum, hasApprox, hasUnknown, text};
+}
+
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* RENDER LANGUAGE & THEME */
+function applyTheme(){
+  document.documentElement.dataset.theme = state.theme;
+  $('#themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  $('meta[name="theme-color"]').content = state.theme === 'dark' ? '#0c0e13' : '#f6f1e7';
+}
+
+function applyI18n(){
+  document.documentElement.lang = state.lang;
+  $('#langBtn').textContent = state.lang === 'kk' ? 'РУС' : 'ҚАЗ';
+  $$('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if(I18N[state.lang][k] !== undefined) el.textContent = T(k);
+  });
+  $$('[data-i18n-html]').forEach(el => {
+    const k = el.dataset.i18nHtml;
+    if(I18N[state.lang][k] !== undefined) el.innerHTML = T(k);
+  });
+  $('#q').placeholder = T('searchPh');
+  $('#userName').placeholder = T('namePh');
+  $('#userNote').placeholder = T('notePh');
+  $$('.wa-general').forEach(a => {a.href = wa(T('generalMsg')); a.target = '_blank'; a.rel = 'noopener';});
+  renderChecklist();
+  renderFaq();
+  renderWizard();
+  renderCatalog();
+  updateCartUI();
+}
+
+/* TICKER */
+function renderTicker(){
+  const picks = ['Займер','Кешби','Вивус','Акредит','Монейман','Тенго Коке','Квику','Кенго','Quick Money','Уан кредит','Кредит плюс','Ел қазына','Дом кредитов','Комекфинанс'];
+  const html = picks.map(n => `<button type="button" class="tick-pill" data-pick="${n}">${n}</button>`).join('');
+  $('#ticker').innerHTML = html + html;
+}
+
+/* WIZARD */
+const WIZ_FLOW = [
+  {id:'arrest', kk:'Банк картама немесе шотыма арест қойылды', ru:'Арестована карта или банковский счёт', sub:{kk:'ЧСИ немесе нотариус шектеуі',ru:'Ограничение от ЧСИ или нотариуса'}, ids:['notary','court']},
+  {id:'mfo', kk:'МҚҰ қарызын бөліп төлеу графигіне қойғым келеді', ru:'Нужно поставить МФО на график платежей', sub:{kk:'36 МҚҰ және коллекторлық агенттік',ru:'36 МФО и коллекторских агентств'}, action:'mfo'},
+  {id:'bankrupt', kk:'Қарыздарымды төлеуге мүмкіндігім жоқ (банкроттық)', ru:'Не могу платить долги (банкротство)', sub:{kk:'Соттан тыс, сот арқылы немесе қалпына келтіру',ru:'Внесудебное, судебное или восстановление'}, ids:['out','in','restore','opt']},
+  {id:'job', kk:'Жұмыссыздық жәрдемақысын рәсімдегім келеді', ru:'Хочу оформить пособие по безработице', sub:{kk:'Тіркелу және төлем бойынша көмек',ru:'Помощь с регистрацией и подачей'}, ids:['job']}
+];
+
+function renderWizard(){
+  const box = $('#wizard');
+  if(state.wizStep === 0){
+    box.innerHTML = `
+      <div class="wiz-top">
+        <span style="font-size:.82rem;color:var(--mute);font-weight:600">1 / 2</span>
+        <div class="wiz-steps"><span class="wiz-pip on"></span><span class="wiz-pip"></span></div>
+      </div>
+      <div class="wiz-q">${state.lang==='kk' ? 'Сізде дәл қазір қандай жағдай?' : 'Какая у вас сейчас ситуация?'}</div>
+      <div class="wiz-opts">
+        ${WIZ_FLOW.map((o,i) => `
+          <button type="button" class="wiz-opt" data-wiz="${i}">
+            <strong><span>${o[state.lang]}</span><span class="arr">›</span></strong>
+            <small>${o.sub[state.lang]}</small>
+          </button>`).join('')}
+      </div>`;
+    return;
+  }
+  const choice = WIZ_FLOW[state.wizChoice];
+  const matched = choice.ids.map(id => SERVICES.find(s => s.id === id)).filter(Boolean);
+  box.innerHTML = `
+    <div class="wiz-top">
+      <button type="button" class="btn ghost sm" id="wizBack">${T('back')}</button>
+      <div class="wiz-steps"><span class="wiz-pip on"></span><span class="wiz-pip on"></span></div>
+    </div>
+    <div class="wiz-q">${choice[state.lang]}</div>
+    <div class="wiz-res">
+      ${matched.map(s => {
+        const added = state.cart.includes(s.id);
+        return `<div class="wiz-card">
+          <h4>${state.lang==='kk' ? s.t : s.ru}</h4>
+          <small style="color:var(--mute);font-size:.82rem">${s.d[state.lang].slice(0,115)}…</small>
+          <span class="price num">${s.p}</span>
+          <div class="acts">
+            <button type="button" class="btn sm ${added?'added':'ghost'}" data-toggle="${s.id}">${added?T('addedBtn'):T('addBtn')}</button>
+            <a class="btn wa-btn sm" href="${wa(singleWaMsg(s))}" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn ghost sm" id="wizFilterCat">${T('toCatalog')}</button>
+      <button type="button" class="btn ghost sm" id="wizReset">${T('restart')}</button>
+    </div>`;
+}
+
+/* CATALOG */
+function getFiltered(){
+  const q = $('#q').value.trim().toLowerCase();
+  const cat = $('#cat').value;
+  const sort = $('#sort').value;
+  const chip = state.filterChip;
+
+  let list = SERVICES.filter(s => {
+    if(cat !== 'all' && s.cat !== cat) return false;
+    if(state.pickIds && !state.pickIds.includes(s.id)) return false;
+    if(chip === 'fast' && !(s.cat==='mfo' && s.termRaw==='1–2')) return false;
+    if(chip === 'mid' && !(s.cat==='mfo' && s.termRaw!=='1–2' && s.maxD<=5)) return false;
+    if(chip === 'slow' && !(s.cat==='mfo' && s.minD>=6 && s.minD<99)) return false;
+    if(chip === 'budget' && !(s.v !== null && s.v <= 13000)) return false;
+    if(chip === 'cart' && !state.cart.includes(s.id)) return false;
+    if(q && !`${s.t} ${s.ru} ${s.k}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if(sort === 'asc') list.sort((a,b) => (a.v ?? 9e9) - (b.v ?? 9e9));
+  if(sort === 'desc') list.sort((a,b) => (b.v ?? -1) - (a.v ?? -1));
+  if(sort === 'fast') list.sort((a,b) => (a.cat==='mfo'?a.minD:0) - (b.cat==='mfo'?b.minD:0) || (a.maxD - b.maxD));
+  return list;
+}
+
+function renderCatalog(){
+  const list = getFiltered();
+  const legal = list.filter(s => s.cat === 'legal');
+  const mfo = list.filter(s => s.cat === 'mfo');
+
+  $('#countText').textContent = list.length ? T('shown')(list.length, SERVICES.length) : T('emptySearch');
+  const filtered = list.length < SERVICES.length || $('#q').value || $('#cat').value !== 'all' || state.filterChip !== 'all' || state.pickIds;
+  $('#resetBtn').hidden = !filtered;
+
+  $('#legal').hidden = !legal.length;
+  $('#legalCount').textContent = `${legal.length} / 7`;
+  $('#legalList').innerHTML = legal.map(s => {
+    const inCart = state.cart.includes(s.id);
+    return `<article class="card spot">
+      <div class="card-top">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="${ICONS[s.icon]}"/></svg></div>
+        ${s.v===null ? `<span class="tag ask">${T('priceAsk')}</span>` : `<span class="tag mid">${state.lang==='kk'?'Заңгерлік':'Услуга'}</span>`}
+      </div>
+      <h4>${state.lang==='kk' ? s.t : s.ru}</h4>
+      <span class="sub">${state.lang==='kk' ? s.ru : s.t}</span>
+      <p class="desc">${s.d[state.lang]}</p>
+      <div class="card-foot">
+        <div class="price-row"><span class="price num">${s.p}</span></div>
+        <div class="card-acts">
+          <button type="button" class="btn sm ghost" data-detail="${s.id}">${T('moreBtn')}</button>
+          <button type="button" class="btn sm ${inCart?'added':'ghost'}" data-toggle="${s.id}">${inCart?T('addedBtn'):T('addBtn')}</button>
+          <a class="btn sm wa-btn wa-span" href="${wa(singleWaMsg(s))}" target="_blank" rel="noopener">${T('waSingle')}</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  $('#mfo').hidden = !mfo.length;
+  $('#mfoCount').textContent = `${mfo.length} / 36`;
+  const mfoBox = $('#mfoList');
+  if(!mfo.length){ mfoBox.innerHTML = ''; return; }
+
+  if(state.view === 'grid'){
+    mfoBox.className = 'mfo-grid';
+    mfoBox.innerHTML = mfo.map(s => {
+      const inCart = state.cart.includes(s.id);
+      return `<article class="mfo-card spot ${inCart?'in-cart':''}">
+        <div class="mfo-head">
+          <span class="mfo-num num">#${String(s.n).padStart(2,'0')}</span>
+          <span class="tag ${speedClass(s)}">${termLabel(s)}</span>
+        </div>
+        <h4>${s.t}</h4>
+        <div class="mfo-meta">
+          <span class="price num">${s.p}</span>
+          <small style="color:var(--mute);font-size:.75rem">${T('mfoSub')}</small>
+        </div>
+        <div class="mfo-acts">
+          <button type="button" class="btn sm ghost info-btn" data-detail="${s.id}" aria-label="${T('moreBtn')}">ℹ</button>
+          <button type="button" class="btn sm ${inCart?'added':'ghost'}" data-toggle="${s.id}">${inCart?T('addedBtn'):T('addBtn')}</button>
+          <a class="btn sm wa-btn" href="${wa(singleWaMsg(s))}" target="_blank" rel="noopener">WA</a>
+        </div>
+      </article>`;
+    }).join('');
+  } else {
+    mfoBox.className = 'table-wrap';
+    mfoBox.innerHTML = `
+      <div class="row th"><span>${T('thNum')}</span><span>${T('thName')}</span><span>${T('thTerm')}</span><span>${T('thPrice')}</span><span style="text-align:right">${T('thAct')}</span></div>
+      ${mfo.map(s => {
+        const inCart = state.cart.includes(s.id);
+        return `<div class="row ${inCart?'in-cart':''}">
+          <span class="mfo-num num">${s.n}</span>
+          <b>${s.t}</b>
+          <span class="term-cell"><span class="tag ${speedClass(s)}">${termLabel(s)}</span></span>
+          <span class="price-cell price num">${s.p}</span>
+          <div class="row-acts">
+            <button type="button" class="btn sm ghost" data-detail="${s.id}">ℹ</button>
+            <button type="button" class="btn sm ${inCart?'added':'ghost'}" data-toggle="${s.id}">${inCart?T('addedBtn'):T('addBtn')}</button>
+            <a class="btn sm wa-btn" href="${wa(singleWaMsg(s))}" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>`;
+      }).join('')}`;
+  }
+
+  if(!list.length){
+    $('#legal').hidden = false;
+    $('#legalList').innerHTML = `<div class="empty" style="grid-column:1/-1">${T('emptySearch')}</div>`;
+  }
+}
+
+/* CHECKLIST & FAQ */
+function renderChecklist(){
+  $('#docChecklist').innerHTML = DOC_CHECKS.map(d => `
+    <li><label class="check-item"><input type="checkbox" data-doc="${d.id}" ${state.docs.includes(d.id)?'checked':''}><span>${d[state.lang]}</span></label></li>
+  `).join('');
+}
+
+function renderFaq(){
+  $('#faqList').innerHTML = FAQ_DATA.map((f,i) => `
+    <div class="faq-item ${i===0?'open':''}">
+      <button type="button" class="faq-q" aria-expanded="${i===0}">
+        <span>${f.q[state.lang]}</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-a"><div><p>${f.a[state.lang]}</p></div></div>
+    </div>`).join('');
+}
+
+/* CART / BUNDLE DRAWER */
+function toggleCart(id){
+  const idx = state.cart.indexOf(id);
+  if(idx > -1) state.cart.splice(idx,1);
+  else state.cart.push(id);
+  safeSet('arai_cart', state.cart);
+  updateCartUI();
+  renderCatalog();
+  if(state.wizStep === 1) renderWizard();
+}
+
+function updateCartUI(){
+  const items = state.cart.map(id => SERVICES.find(s => s.id === id)).filter(Boolean);
+  const n = items.length;
+  const tot = calcTotal(items);
+
+  $('#hdrCount').textContent = n;
+  $('#hdrCount').classList.toggle('on', n > 0);
+  $('#chipCart').textContent = `${T('fCart')} (${n})`;
+
+  $('#dock').classList.toggle('show', n > 0);
+  $('#dockTitle').textContent = T('itemsWord')(n);
+  $('#dockTotal').textContent = tot.text;
+
+  $('#cartItems').innerHTML = n
+    ? items.map(s => `<div class="cart-item">
+        <div><b>${s.cat==='mfo'?s.t:(state.lang==='kk'?s.t:s.ru)}</b><small class="num">${s.p}${s.termRaw?` · ${termLabel(s)}`:''}</small></div>
+        <button type="button" class="rm" data-toggle="${s.id}" aria-label="Өшіру">×</button>
+      </div>`).join('')
+    : `<div class="empty">${T('emptyCart')}</div>`;
+
+  const dNames = state.docs.map(id => DOC_CHECKS.find(d => d.id===id)?.[state.lang]).filter(Boolean);
+  $('#cartDocsSummary').textContent = dNames.length ? `${T('docsReadyPrefix')}${dNames.join(', ')}` : '';
+  $('#drawerTotal').textContent = tot.text;
+  $('#drawerWaLink').href = wa(buildBundleMsg());
+}
+
+function openDrawer(){updateCartUI(); $('#drawer').classList.add('open'); $('#drawerBg').classList.add('open');}
+function closeDrawer(){$('#drawer').classList.remove('open'); $('#drawerBg').classList.remove('open');}
+
+function openDetail(id){
+  const s = SERVICES.find(x => x.id === id);
+  if(!s) return;
+  const inCart = state.cart.includes(s.id);
+  $('#dlg').innerHTML = `
+    <button type="button" class="dlg-x" data-close aria-label="Жабу">×</button>
+    <h3 id="dt">${s.cat==='mfo' ? `${s.t} — ${T('mfoSub')}` : (state.lang==='kk'?s.t:s.ru)}</h3>
+    <p>${s.d[state.lang]}</p>
+    <b style="font-size:.9rem">${T('whoTitle')}</b>
+    <ul>${s.who[state.lang].map(w => `<li>${w}</li>`).join('')}</ul>
+    <div class="dlg-box">
+      <div><small style="color:var(--mute);display:block">${T('priceLbl')}</small><span class="price num">${s.p}</span></div>
+      ${s.cat==='mfo' ? `<div><small style="color:var(--mute);display:block">${T('termLbl')}</small><span class="tag ${speedClass(s)}">${termLabel(s)}</span></div>` : ''}
+    </div>
+    <p style="font-size:.79rem">${T('disclaimer')}</p>
+    <div class="dlg-acts">
+      <button type="button" class="btn ${inCart?'added':'ghost'}" data-toggle="${s.id}" id="dlgToggle">${inCart?T('addedBtn'):T('addBtn')}</button>
+      <a class="btn wa-btn" href="${wa(singleWaMsg(s))}" target="_blank" rel="noopener">${T('waSingle')}</a>
+    </div>`;
+  $('#dlg').showModal();
+}
+
+/* GLOBAL EVENTS */
+document.addEventListener('click', e => {
+  const t = e.target;
+  if(t.closest('nav a')) $('#nav').classList.remove('open');
+  if(t.closest('#menuBtn')) $('#nav').classList.toggle('open');
+  if(t.closest('#langBtn')){state.lang = state.lang==='kk'?'ru':'kk'; safeSet('arai_lang',state.lang); applyI18n();}
+  if(t.closest('#themeBtn')){state.theme = state.theme==='dark'?'light':'dark'; safeSet('arai_theme',state.theme); applyTheme();}
+  if(t.closest('#cartOpenBtn') || t.closest('#dockOpenBtn')) openDrawer();
+  if(t.closest('#drawerClose') || t === $('#drawerBg')) closeDrawer();
+  if(t.closest('#dockWaBtn')) window.open(wa(buildBundleMsg()), '_blank', 'noopener');
+  if(t.closest('#clearCartBtn')){state.cart=[]; safeSet('arai_cart',[]); updateCartUI(); renderCatalog(); if(state.wizStep===1)renderWizard();}
+  if(t.closest('#topBtn')) window.scrollTo({top:0,behavior:'smooth'});
+
+  const cp = t.closest('.copy-phone');
+  if(cp){
+    navigator.clipboard?.writeText(PHONE_FMT).catch(()=>{});
+    toast(T('copied'));
+  }
+
+  const pick = t.closest('.tick-pill');
+  if(pick){
+    state.filterChip = 'all'; state.pickIds = null; $('#cat').value = 'mfo';
+    $('#q').value = pick.dataset.pick;
+    $$('.chip').forEach(c => c.classList.toggle('active', c.dataset.f==='all'));
+    renderCatalog(); $('#catalog').scrollIntoView({behavior:'smooth'});
+  }
+
+  const chip = t.closest('.chip');
+  if(chip){
+    state.filterChip = chip.dataset.f;
+    state.pickIds = null;
+    if(['fast','mid','slow'].includes(state.filterChip)) $('#cat').value = 'mfo';
+    $$('.chip').forEach(c => c.classList.toggle('active', c === chip));
+    renderCatalog();
+  }
+
+  if(t.closest('#viewGrid')){state.view='grid'; safeSet('arai_view','grid'); $('#viewGrid').classList.add('active'); $('#viewTable').classList.remove('active'); renderCatalog();}
+  if(t.closest('#viewTable')){state.view='table'; safeSet('arai_view','table'); $('#viewTable').classList.add('active'); $('#viewGrid').classList.remove('active'); renderCatalog();}
+
+  if(t.closest('#resetBtn')){
+    $('#q').value=''; $('#cat').value='all'; $('#sort').value='default';
+    state.filterChip='all'; state.pickIds=null;
+    $$('.chip').forEach(c => c.classList.toggle('active', c.dataset.f==='all'));
+    renderCatalog();
+  }
+
+  const wiz = t.closest('[data-wiz]');
+  if(wiz){
+    const idx = +wiz.dataset.wiz;
+    const ch = WIZ_FLOW[idx];
+    if(ch.action === 'mfo'){
+      $('#cat').value = 'mfo'; state.filterChip='all'; state.pickIds=null;
+      $$('.chip').forEach(c => c.classList.toggle('active', c.dataset.f==='all'));
+      renderCatalog(); $('#mfo').scrollIntoView({behavior:'smooth'});
+    } else {
+      state.wizChoice = idx; state.wizStep = 1; renderWizard();
+    }
+  }
+  if(t.closest('#wizBack') || t.closest('#wizReset')){state.wizStep=0; renderWizard();}
+  if(t.closest('#wizFilterCat')){
+    const ch = WIZ_FLOW[state.wizChoice];
+    state.pickIds = ch.ids; $('#cat').value = 'all'; $('#q').value = ''; state.filterChip='all';
+    $$('.chip').forEach(c => c.classList.toggle('active', c.dataset.f==='all'));
+    renderCatalog(); $('#catalog').scrollIntoView({behavior:'smooth'});
+  }
+
+  const tog = t.closest('[data-toggle]');
+  if(tog){
+    const id = tog.dataset.toggle;
+    toggleCart(id);
+    if($('#dlg').open && $('#dlgToggle')){
+      const on = state.cart.includes(id);
+      $('#dlgToggle').className = `btn ${on?'added':'ghost'}`;
+      $('#dlgToggle').textContent = on ? T('addedBtn') : T('addBtn');
+    }
+  }
+
+  const det = t.closest('[data-detail]');
+  if(det) openDetail(det.dataset.detail);
+  if(t.closest('[data-close]') || t === $('#dlg')) $('#dlg').close();
+
+  const fq = t.closest('.faq-q');
+  if(fq){
+    const item = fq.parentElement;
+    const open = !item.classList.contains('open');
+    $$('.faq-item').forEach(x => {x.classList.remove('open'); x.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+    if(open){item.classList.add('open'); fq.setAttribute('aria-expanded','true');}
+  }
 });
-document.querySelectorAll('.wa').forEach(a=>{a.href=wa(hi+'ARAI сайты арқылы хабарласып тұрмын. Қызметтеріңіз бойынша кеңес алғым келеді.');a.target='_blank';a.rel='noopener'});
-render();
-const up=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;up.unobserve(e.target);
-const el=e.target,n=+el.dataset.n,t0=performance.now(),f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1200));el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
-document.querySelectorAll('[data-n]').forEach(e=>up.observe(e));
+
+document.addEventListener('change', e => {
+  if(e.target.matches('[data-doc]')){
+    const id = e.target.dataset.doc;
+    if(e.target.checked && !state.docs.includes(id)) state.docs.push(id);
+    else state.docs = state.docs.filter(x => x !== id);
+    safeSet('arai_docs', state.docs);
+    updateCartUI();
+  }
+});
+
+$('#q').addEventListener('input', () => {state.pickIds=null; renderCatalog();});
+$('#cat').addEventListener('change', () => {state.pickIds=null; renderCatalog();});
+$('#sort').addEventListener('change', renderCatalog);
+$('#userName').addEventListener('input', () => $('#drawerWaLink').href = wa(buildBundleMsg()));
+$('#userNote').addEventListener('input', () => $('#drawerWaLink').href = wa(buildBundleMsg()));
+
+document.addEventListener('keydown', e => {if(e.key === 'Escape') closeDrawer();});
+
+/* Spotlight cursor effect */
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest('.spot');
+  if(!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, {passive:true});
+
+/* Scroll Progress + Top Btn + Active Nav */
+const sections = [...$$('main section[id], footer[id]')];
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  $('#progress').style.width = pct + '%';
+  $('#topBtn').classList.toggle('show', h.scrollTop > 520);
+
+  let cur = 'home';
+  sections.forEach(s => {if(s.getBoundingClientRect().top <= 140) cur = s.id;});
+  $$('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, {passive:true});
+
+/* Reveal & Counters */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in');
+  io.unobserve(e.target);
+}), {threshold:.08});
+$$('.reveal').forEach(el => io.observe(el));
+
+const numIo = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return;
+  numIo.unobserve(e.target);
+  const el = e.target, n = +el.dataset.n, t0 = performance.now();
+  const step = t => {
+    const k = Math.min(1, (t - t0) / 1100);
+    el.textContent = Math.round(n * (1 - Math.pow(1-k, 3)));
+    if(k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}), {threshold:.4});
+$$('[data-n]').forEach(el => numIo.observe(el));
+
+/* Init */
+$('#viewGrid').classList.toggle('active', state.view === 'grid');
+$('#viewTable').classList.toggle('active', state.view === 'table');
+applyTheme();
+renderTicker();
+applyI18n();
 </script>
 </body>
 </html>
