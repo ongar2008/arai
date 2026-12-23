@@ -1,4 +1,4 @@
-
+<html>
 <html lang="kk">
 <head>
 <meta charset="utf-8">
